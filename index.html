@@ -6433,7 +6433,7 @@ var qrcode = function() {
                         <!-- Area di tocco allargata per smartphone -->
                         <circle cx="0" cy="0" r="11.5" fill="transparent"/>
                         ${shapeSvg}
-                        <g class="map-zoom-label" data-base-y="${stall.sectorShape === 'triangle' ? '2.9' : '2.2'}">
+                        <g class="map-zoom-label" data-fit="${labelFit(stall)}" data-base-y="${stall.sectorShape === 'triangle' ? '2.9' : '2.2'}">
                             <text x="0" y="${stall.sectorShape === 'triangle' ? '2.9' : '2.2'}" fill="#ffffff" stroke="#090d16" stroke-width="1.9" paint-order="stroke" font-family="JetBrains Mono, monospace"
                                   font-size="6.1" font-weight="900" text-anchor="middle">${stall.number}</text>
                         </g>
@@ -6706,6 +6706,19 @@ var qrcode = function() {
             showToast(`📍 Banco #${found.numberStr} localizzato su ${found.streetName}`, 'info');
         }
 
+        // Scala massima del numero di un banco: larghezza del testo <= distanza dal banco più vicino
+        function labelFit(stall) {
+            let gap = 40;
+            for (const o of activeStallsList) {
+                if (o === stall) continue;
+                const d = Math.hypot(o.mapX - stall.mapX, o.mapY - stall.mapY);
+                if (d > 0.5 && d < gap) gap = d;
+            }
+            const len = String(stall.number).length;
+            const fit = (0.95 * gap - 1.9) / (len * 3.66);
+            return Math.max(0.35, Math.min(2, fit)).toFixed(2);
+        }
+
         function applyMapTransform() {
             const group = document.getElementById('map-viewport-group');
             if (!group) return;
@@ -6718,9 +6731,16 @@ var qrcode = function() {
             const zoomBoost = mobileBaseBoost * (1 + Math.max(0, mapCamera.zoom - 1) * 0.22);
             const labelScale = Math.min(1.85, Math.max(1.0, zoomBoost));
 
+            // I numeri non possono mai essere più larghi dello spazio tra un banco e il vicino (data-fit),
+            // e restano nascosti quando sarebbero troppo piccoli per essere letti (si leggono ingrandendo).
+            const svgEl = document.getElementById('top-map-svg');
+            const pxPerUnit = (svgEl && svgEl.getBoundingClientRect().width / 1100) || 0.9;
             group.querySelectorAll('.map-zoom-label').forEach(el => {
-                if (labelScale > 1.01) {
-                    el.setAttribute('transform', `scale(${labelScale.toFixed(3)})`);
+                const fit = parseFloat(el.getAttribute('data-fit')) || 1;
+                const sc = Math.min(labelScale, fit);
+                el.style.display = (6.1 * sc * mapCamera.zoom * pxPerUnit) < 4 ? 'none' : '';
+                if (Math.abs(sc - 1) > 0.01) {
+                    el.setAttribute('transform', `scale(${sc.toFixed(3)})`);
                 } else {
                     el.removeAttribute('transform');
                 }
