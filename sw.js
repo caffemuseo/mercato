@@ -1,4 +1,4 @@
-const CACHE = 'mercato-v16';
+const CACHE = 'mercato-v18-3';
 const ASSETS = ['./', 'index.html', 'espositore.html', 'manifest-org.json', 'manifest-esp.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
