@@ -9,12 +9,10 @@
     },
     "sig": {
       ".read": "auth != null",
-      ".indexOn": [
-        "at"
-      ],
+      ".indexOn": ["at"],
       "$id": {
         ".write": "auth != null || (!data.exists() && newData.exists())",
-        ".validate": "auth != null || (newData.numChildren() == 3 && newData.hasChildren(['code', 'type', 'at']) && newData.child('code').isString() && newData.child('code').val().length == 10 && root.child('pub').child(newData.child('code').val()).exists() && newData.child('type').isString() && newData.child('type').val().matches(/^(arrivato|ritardo|non_vengo|letto)$/) && newData.child('at').val() == now)"
+        ".validate": "auth != null || (newData.child('code').isString() && newData.child('code').val().length == 10 && root.child('pub').child(newData.child('code').val()).exists() && (newData.child('type').val() == 'arrivato' || newData.child('type').val() == 'ritardo' || newData.child('type').val() == 'non_vengo' || newData.child('type').val() == 'letto') && newData.child('at').val() == now)"
       }
     },
     "slots": {
