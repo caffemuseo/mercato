@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "pub": {
+      ".read": false,
+      ".write": "auth != null",
+      "$code": {
+        ".read": true
+      }
+    },
+    "sig": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "at"
+      ],
+      "$id": {
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "auth != null || (newData.numChildren() == 3 && newData.hasChildren(['code', 'type', 'at']) && newData.child('code').isString() && newData.child('code').val().length == 10 && root.child('pub').child(newData.child('code').val()).exists() && newData.child('type').isString() && newData.child('type').val().matches(/^(arrivato|ritardo|non_vengo|letto)$/) && newData.child('at').val() == now)"
+      }
+    },
+    "slots": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

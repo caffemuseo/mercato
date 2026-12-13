@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Il mio banco • Mercatino Borgo Cavour</title>
 <link rel="manifest" href="manifest-esp.json">
+<script src="firebase-config.js"></script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0b1220">
 <style>
@@ -42,22 +43,53 @@ a.btn{display:block;text-align:center;padding:14px;border-radius:14px;border:1px
    Questa pagina NON contiene nulla di gestionale: legge solo i dati del proprio banco (identificato dal codice nel link/QR)
    e può inviare tre segnalazioni: arrivato / ritardo / non_vengo (+ "letto" per i messaggi). */
 const PUB_KEY = 'mercato_pub_v1', SIG_KEY = 'mercato_sig_v1', CODE_KEY = 'mercato_vendor_code', LAST_KEY = 'mercato_vendor_last';
+function loadScripts(urls) {
+    return urls.reduce((p, u) => p.then(() => new Promise((res, rej) => {
+        const el = document.createElement('script');
+        el.src = u; el.onload = res; el.onerror = () => rej(new Error('script ' + u));
+        document.head.appendChild(el);
+    })), Promise.resolve());
+}
 const Store = {
-    readPub(code) {
-        try { const m = JSON.parse(localStorage.getItem(PUB_KEY) || '{}'); return Promise.resolve(m[code] || null); }
-        catch (e) { return Promise.resolve(null); }
+    mode: 'local', db: null,
+    async init() {
+        const cfg = window.FIREBASE_CONFIG;
+        if (!cfg || !cfg.projectId || !cfg.databaseURL) return;
+        try {
+            const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+            await loadScripts([base + 'firebase-app-compat.js', base + 'firebase-database-compat.js']);
+            firebase.initializeApp(cfg);
+            this.db = firebase.database();
+            this.mode = 'firebase';
+        } catch (e) { console.warn('Firebase non disponibile', e); this.mode = 'local'; }
     },
-    sendSignal(code, type) {
+    async readPub(code) {
+        if (this.mode === 'firebase') {
+            const wait = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 7000));
+            const [a, c] = await Promise.race([Promise.all([this.db.ref('pub/' + code).once('value'), this.db.ref('pub/_common').once('value')]), wait]);
+            return a.exists() ? { ...(c.val() || {}), ...a.val() } : null;
+        }
+        try { const m = JSON.parse(localStorage.getItem(PUB_KEY) || '{}'); return m[code] || null; } catch (e) { return null; }
+    },
+    async sendSignal(code, type) {
+        if (this.mode === 'firebase') {
+            const wait = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000));
+            await Promise.race([this.db.ref('sig').push({ code, type, at: firebase.database.ServerValue.TIMESTAMP }), wait]);
+            return;
+        }
         let all = {};
         try { all = JSON.parse(localStorage.getItem(SIG_KEY) || '{}'); } catch (e) {}
         (all[code] = all[code] || []).push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), type, at: Date.now() });
         if (all[code].length > 20) all[code] = all[code].slice(-20);
         localStorage.setItem(SIG_KEY, JSON.stringify(all));
-        return Promise.resolve();
     },
     subscribe(cb) {
         window.addEventListener('storage', e => { if (e.key === PUB_KEY) cb(); });
-        setInterval(cb, 5000);
+        if (this.mode === 'firebase' && code) {
+            this.db.ref('pub/' + code).on('value', () => cb(), () => {});
+            this.db.ref('pub/_common').on('value', () => cb(), () => {});
+        }
+        setInterval(cb, this.mode === 'firebase' ? 30000 : 5000);
     }
 };
 
@@ -73,19 +105,23 @@ const app = document.getElementById('app');
 
 async function refresh() {
     if (!code) { draw(); return; }
-    const s = await Store.readPub(code);
+    let s = null, failed = false;
+    try { s = await Store.readPub(code); } catch (e) { failed = true; }
     if (s) {
         snap = s; stale = false;
         try { localStorage.setItem(LAST_KEY + ':' + code, JSON.stringify(s)); } catch (e) {}
-    } else {
+    } else if (failed) {
+        // nessuna rete: mostra gli ultimi dati salvati su questo telefono
         try { const l = JSON.parse(localStorage.getItem(LAST_KEY + ':' + code) || 'null'); if (l) { snap = l; stale = true; } } catch (e) {}
+    } else {
+        snap = null; // codice sconosciuto o cambiato
     }
     draw();
 }
 
 async function send(type, ask) {
     if (ask && !confirm(ask)) return;
-    await Store.sendSignal(code, type);
+    try { await Store.sendSignal(code, type); } catch (e) { sentNote = '⚠ Nessuna connessione: riprova tra poco'; draw(); return; }
     const names = { arrivato: 'Arrivo', ritardo: 'Ritardo', non_vengo: 'Assenza', letto: 'Messaggio letto' };
     sentNote = `✔ ${names[type]} comunicato alle ${hhmm(Date.now())}`;
     draw();
@@ -147,8 +183,7 @@ function draw() {
 }
 
 draw();
-refresh();
-Store.subscribe(refresh);
+Store.init().then(() => { refresh(); Store.subscribe(refresh); });
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

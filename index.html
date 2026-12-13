@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <link rel="manifest" href="manifest-org.json">
+    <script src="firebase-config.js"></script>
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="theme-color" content="#0b1220">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mercatino Borgo Cavour Organizzatore v16 - Espositori separati, QR & Registro & Data Edizione</title>
+    <title>Mercatino Borgo Cavour Organizzatore v18 - Firebase, Mappa allineata, QR & Registro & Data Edizione</title>
     <style id="tailwind-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-right-1{right:-.25rem}.-right-1\.5{right:-.375rem}.-top-1{top:-.25rem}.-top-2{top:-.5rem}.bottom-3{bottom:.75rem}.left-3{left:.75rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.top-3{top:.75rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem}.mb-1,.my-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-0{margin-left:0}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-32{max-height:8rem}.max-h-\[82vh\]{max-height:82vh}.max-h-\[92vh\]{max-height:92vh}.min-h-\[4\.3rem\]{min-height:4.3rem}.min-h-\[4\.4rem\]{min-height:4.4rem}.min-h-\[62dvh\]{min-height:62dvh}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[6\.3rem\]{min-width:6.3rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-\[112px\]{max-width:112px}.max-w-\[65\%\]{max-width:65%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-\[1fr_2\.2rem_1fr\]{grid-template-columns:1fr 2.2rem 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-2\.5{-moz-column-gap:.625rem;column-gap:.625rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0{row-gap:0}.gap-y-0\.5{row-gap:.125rem}.gap-y-1{row-gap:.25rem}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-none{border-radius:0}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-t-xl{border-top-left-radius:.75rem;border-top-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-solid{border-style:solid}.border-dashed{border-style:dashed}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-400\/30{border-color:rgba(251,191,36,.3)}.border-amber-400\/40{border-color:rgba(251,191,36,.4)}.border-amber-400\/50{border-color:rgba(251,191,36,.5)}.border-amber-400\/80{border-color:rgba(251,191,36,.8)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/50{border-color:rgba(245,158,11,.5)}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-amber-500\/70{border-color:rgba(245,158,11,.7)}.border-amber-950{--tw-border-opacity:1;border-color:rgb(69 26 3/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-500\/70{border-color:rgba(16,185,129,.7)}.border-emerald-500\/80{border-color:rgba(16,185,129,.8)}.border-emerald-900{--tw-border-opacity:1;border-color:rgb(6 78 59/var(--tw-border-opacity,1))}.border-fuchsia-400{--tw-border-opacity:1;border-color:rgb(232 121 249/var(--tw-border-opacity,1))}.border-fuchsia-400\/50{border-color:rgba(232,121,249,.5)}.border-fuchsia-400\/60{border-color:rgba(232,121,249,.6)}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.border-indigo-400\/40{border-color:rgba(129,140,248,.4)}.border-indigo-400\/50{border-color:rgba(129,140,248,.5)}.border-indigo-400\/60{border-color:rgba(129,140,248,.6)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-indigo-500\/50{border-color:rgba(99,102,241,.5)}.border-indigo-500\/60{border-color:rgba(99,102,241,.6)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-rose-500\/50{border-color:rgba(244,63,94,.5)}.border-rose-500\/60{border-color:rgba(244,63,94,.6)}.border-rose-500\/70{border-color:rgba(244,63,94,.7)}.border-rose-500\/80{border-color:rgba(244,63,94,.8)}.border-rose-950{--tw-border-opacity:1;border-color:rgb(76 5 25/var(--tw-border-opacity,1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-400\/50{border-color:rgba(56,189,248,.5)}.border-sky-400\/60{border-color:rgba(56,189,248,.6)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-sky-500\/50{border-color:rgba(14,165,233,.5)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-300\/60{border-color:rgba(203,213,225,.6)}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.border-slate-400\/50{border-color:rgba(148,163,184,.5)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-slate-700\/90{border-color:rgba(51,65,85,.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/70{border-color:rgba(30,41,59,.7)}.border-slate-800\/90{border-color:rgba(30,41,59,.9)}.border-slate-950{--tw-border-opacity:1;border-color:rgb(9 13 22/var(--tw-border-opacity,1))}.border-teal-400{--tw-border-opacity:1;border-color:rgb(45 212 191/var(--tw-border-opacity,1))}.border-teal-400\/50{border-color:rgba(45,212,191,.5)}.border-teal-400\/60{border-color:rgba(45,212,191,.6)}.border-transparent{border-color:transparent}.border-violet-400{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.border-violet-400\/50{border-color:rgba(167,139,250,.5)}.border-violet-400\/60{border-color:rgba(167,139,250,.6)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.border-yellow-500\/40{border-color:rgba(234,179,8,.4)}.bg-\[\#0b111e\]{--tw-bg-opacity:1;background-color:rgb(11 17 30/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/20{background-color:rgba(251,191,36,.2)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-500\/25{background-color:rgba(245,158,11,.25)}.bg-amber-500\/95{background-color:rgba(245,158,11,.95)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3/var(--tw-bg-opacity,1))}.bg-amber-950\/40{background-color:rgba(69,26,3,.4)}.bg-amber-950\/50{background-color:rgba(69,26,3,.5)}.bg-amber-950\/80{background-color:rgba(69,26,3,.8)}.bg-amber-950\/85{background-color:rgba(69,26,3,.85)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-600\/20{background-color:rgba(5,150,105,.2)}.bg-emerald-600\/25{background-color:rgba(5,150,105,.25)}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59/var(--tw-bg-opacity,1))}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(2 44 34/var(--tw-bg-opacity,1))}.bg-emerald-950\/40{background-color:rgba(2,44,34,.4)}.bg-emerald-950\/80{background-color:rgba(2,44,34,.8)}.bg-emerald-950\/85{background-color:rgba(2,44,34,.85)}.bg-emerald-950\/95{background-color:rgba(2,44,34,.95)}.bg-fuchsia-400{--tw-bg-opacity:1;background-color:rgb(232 121 249/var(--tw-bg-opacity,1))}.bg-fuchsia-500{--tw-bg-opacity:1;background-color:rgb(217 70 239/var(--tw-bg-opacity,1))}.bg-fuchsia-500\/20{background-color:rgba(217,70,239,.2)}.bg-fuchsia-500\/25{background-color:rgba(217,70,239,.25)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-indigo-500\/20{background-color:rgba(99,102,241,.2)}.bg-indigo-500\/25{background-color:rgba(99,102,241,.25)}.bg-indigo-500\/30{background-color:rgba(99,102,241,.3)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-indigo-600\/25{background-color:rgba(79,70,229,.25)}.bg-indigo-600\/30{background-color:rgba(79,70,229,.3)}.bg-indigo-950{--tw-bg-opacity:1;background-color:rgb(30 27 75/var(--tw-bg-opacity,1))}.bg-indigo-950\/60{background-color:rgba(30,27,75,.6)}.bg-indigo-950\/70{background-color:rgba(30,27,75,.7)}.bg-purple-950{--tw-bg-opacity:1;background-color:rgb(59 7 100/var(--tw-bg-opacity,1))}.bg-purple-950\/50{background-color:rgba(59,7,100,.5)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/20{background-color:rgba(239,68,68,.2)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-rose-500\/20{background-color:rgba(244,63,94,.2)}.bg-rose-500\/25{background-color:rgba(244,63,94,.25)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-rose-600\/25{background-color:rgba(225,29,72,.25)}.bg-rose-900{--tw-bg-opacity:1;background-color:rgb(136 19 55/var(--tw-bg-opacity,1))}.bg-rose-950{--tw-bg-opacity:1;background-color:rgb(76 5 25/var(--tw-bg-opacity,1))}.bg-rose-950\/40{background-color:rgba(76,5,25,.4)}.bg-rose-950\/60{background-color:rgba(76,5,25,.6)}.bg-rose-950\/70{background-color:rgba(76,5,25,.7)}.bg-rose-950\/80{background-color:rgba(76,5,25,.8)}.bg-rose-950\/85{background-color:rgba(76,5,25,.85)}.bg-rose-950\/95{background-color:rgba(76,5,25,.95)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-sky-500\/25{background-color:rgba(14,165,233,.25)}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110/var(--tw-bg-opacity,1))}.bg-sky-950{--tw-bg-opacity:1;background-color:rgb(8 47 73/var(--tw-bg-opacity,1))}.bg-sky-950\/50{background-color:rgba(8,47,73,.5)}.bg-sky-950\/70{background-color:rgba(8,47,73,.7)}.bg-sky-950\/80{background-color:rgba(8,47,73,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-slate-500\/25{background-color:rgba(100,116,139,.25)}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-slate-600\/40{background-color:rgba(71,85,105,.4)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-700\/80{background-color:rgba(51,65,85,.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-850{--tw-bg-opacity:1;background-color:rgb(23 32 51/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-900\/95{background-color:rgba(15,23,42,.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(9 13 22/var(--tw-bg-opacity,1))}.bg-slate-950\/15{background-color:rgba(9,13,22,.15)}.bg-slate-950\/30{background-color:rgba(9,13,22,.3)}.bg-slate-950\/60{background-color:rgba(9,13,22,.6)}.bg-slate-950\/75{background-color:rgba(9,13,22,.75)}.bg-slate-950\/85{background-color:rgba(9,13,22,.85)}.bg-slate-950\/90{background-color:rgba(9,13,22,.9)}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191/var(--tw-bg-opacity,1))}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-teal-500\/20{background-color:rgba(20,184,166,.2)}.bg-teal-500\/25{background-color:rgba(20,184,166,.25)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-violet-500\/20{background-color:rgba(139,92,246,.2)}.bg-violet-500\/25{background-color:rgba(139,92,246,.25)}.bg-yellow-950{--tw-bg-opacity:1;background-color:rgb(66 32 6/var(--tw-bg-opacity,1))}.bg-yellow-950\/40{background-color:rgba(66,32,6,.4)}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-20{padding-bottom:5rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-300\/90{color:rgba(252,211,77,.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-fuchsia-200{--tw-text-opacity:1;color:rgb(245 208 254/var(--tw-text-opacity,1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-rose-100{--tw-text-opacity:1;color:rgb(255 228 230/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-300\/90{color:rgba(125,211,252,.9)}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(9 13 22/var(--tw-text-opacity,1))}.text-teal-200{--tw-text-opacity:1;color:rgb(153 246 228/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-violet-200{--tw-text-opacity:1;color:rgb(221 214 254/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-200{--tw-text-opacity:1;color:rgb(254 240 138/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.accent-sky-400{accent-color:#38bdf8}.opacity-100{opacity:1}.opacity-25{opacity:.25}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-amber-500{--tw-shadow-color:#f59e0b;--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/20{--tw-shadow-color:rgba(245,158,11,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/25{--tw-shadow-color:rgba(245,158,11,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-950{--tw-shadow-color:#451a03;--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-950\/40{--tw-shadow-color:rgba(69,26,3,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-950{--tw-shadow-color:#022c22;--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-950\/40{--tw-shadow-color:rgba(2,44,34,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500{--tw-shadow-color:#6366f1;--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/25{--tw-shadow-color:rgba(99,102,241,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-500{--tw-shadow-color:#f43f5e;--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-500\/20{--tw-shadow-color:rgba(244,63,94,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-950{--tw-shadow-color:#4c0519;--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-950\/40{--tw-shadow-color:rgba(76,5,25,.4);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-sky-400{--tw-ring-opacity:1;--tw-ring-color:rgb(56 189 248/var(--tw-ring-opacity,1))}.ring-sky-400\/50{--tw-ring-color:rgba(56,189,248,.5)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-amber-500 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:bg-amber-500 ::selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:text-slate-950 ::-moz-selection{--tw-text-opacity:1;color:rgb(9 13 22/var(--tw-text-opacity,1))}.selection\:text-slate-950 ::selection{--tw-text-opacity:1;color:rgb(9 13 22/var(--tw-text-opacity,1))}.selection\:bg-amber-500::-moz-selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:bg-amber-500::selection{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.selection\:text-slate-950::-moz-selection{--tw-text-opacity:1;color:rgb(9 13 22/var(--tw-text-opacity,1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(9 13 22/var(--tw-text-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-amber-500\/50:hover{border-color:rgba(245,158,11,.5)}.hover\:border-amber-500\/60:hover{border-color:rgba(245,158,11,.6)}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.hover\:border-emerald-500\/50:hover{border-color:rgba(16,185,129,.5)}.hover\:border-emerald-500\/60:hover{border-color:rgba(16,185,129,.6)}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-rose-500\/50:hover{border-color:rgba(244,63,94,.5)}.hover\:border-rose-500\/60:hover{border-color:rgba(244,63,94,.6)}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500\/35:hover{background-color:rgba(245,158,11,.35)}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600\/40:hover{background-color:rgba(5,150,105,.4)}.hover\:bg-emerald-600\/80:hover{background-color:rgba(5,150,105,.8)}.hover\:bg-emerald-900\/80:hover{background-color:rgba(6,78,59,.8)}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.hover\:bg-indigo-600\/40:hover{background-color:rgba(79,70,229,.4)}.hover\:bg-indigo-600\/50:hover{background-color:rgba(79,70,229,.5)}.hover\:bg-rose-400:hover{--tw-bg-opacity:1;background-color:rgb(251 113 133/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/30:hover{background-color:rgba(244,63,94,.3)}.hover\:bg-rose-600\/40:hover{background-color:rgba(225,29,72,.4)}.hover\:bg-rose-600\/80:hover{background-color:rgba(225,29,72,.8)}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55/var(--tw-bg-opacity,1))}.hover\:bg-rose-900\/70:hover{background-color:rgba(136,19,55,.7)}.hover\:bg-rose-900\/80:hover{background-color:rgba(136,19,55,.8)}.hover\:bg-rose-950:hover{--tw-bg-opacity:1;background-color:rgb(76 5 25/var(--tw-bg-opacity,1))}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.hover\:bg-sky-500\/25:hover{background-color:rgba(14,165,233,.25)}.hover\:bg-sky-500\/30:hover{background-color:rgba(14,165,233,.3)}.hover\:bg-sky-900\/80:hover{background-color:rgba(12,74,110,.8)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-slate-950\/25:hover{background-color:rgba(9,13,22,.25)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.hover\:text-indigo-200:hover{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.focus\:border-indigo-400:focus{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.focus\:border-rose-400:focus{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.focus\:border-sky-400:focus{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:hover\:bg-slate-800:hover:disabled{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:left-auto{left:auto}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:min-h-\[560px\]{min-height:560px}.sm\:w-96{width:24rem}.sm\:max-w-3xl{max-width:48rem}.sm\:max-w-lg{max-width:32rem}.sm\:max-w-none{max-width:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-\[1fr_3rem_1fr\]{grid-template-columns:1fr 3rem 1fr}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:.625rem}.sm\:self-center{align-self:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:border{border-width:1px}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:inline{display:inline}}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -773,12 +774,12 @@
                         <rect x="536" y="392" width="58" height="130" rx="8" transform="rotate(-17 565 457)"/>
 
                         <!-- Isolati Via Canova & Bivio Via Jacopo Riccati (Tabacchi Zillo Marco / Pellicceria / Caffetteria Cavour) -->
-                        <rect x="668" y="162" width="95" height="58" rx="8" transform="rotate(-24 715 191)"/>
-                        <rect x="688" y="254" width="88" height="54" rx="8" transform="rotate(-24 732 281)"/>
+                        <rect x="538" y="217" width="56" height="38" rx="8" transform="rotate(-30 566 236)"/>
+                        <rect x="560" y="292" width="60" height="40" rx="8" transform="rotate(-25 590 312)"/>
 
                         <!-- Ca' da Noal - Casa Robegan (Via Antonio Canova) -->
-                        <rect x="855" y="128" width="145" height="58" rx="10" fill="#1c243d" stroke="#a855f7" stroke-opacity="0.65" transform="rotate(11 925 157)"/>
-                        <rect x="838" y="244" width="148" height="62" rx="8" transform="rotate(11 912 275)"/>
+                        <rect x="700" y="138" width="150" height="50" rx="10" fill="#1c243d" stroke="#a855f7" stroke-opacity="0.65" transform="rotate(12 775 163)"/>
+                        <rect x="660" y="248" width="76" height="36" rx="8" transform="rotate(12 698 266)"/>
                     </g>
 
                     <!-- ROGGIA SILETTO (Corso d'acqua a Sud-Est) -->
@@ -794,13 +795,13 @@
                         <!-- Via Fabio Filzi (tra il primo isolato e le Poste Italiane) -->
                         <path d="M 168 316 L 188 550" stroke-width="15"/>
                         <!-- Via Panciera (sale a Nord-Est prima di Via Canova) -->
-                        <path d="M 646 264 L 785 65" stroke-width="16"/>
+                        <path d="M 542 284 L 626 160" stroke-width="16"/>
                         <!-- Via Cantarane (scende a Sud di fronte a Via Panciera) -->
-                        <path d="M 648 266 L 712 545" stroke-width="16"/>
+                        <path d="M 542 286 L 572 450" stroke-width="16"/>
                         <!-- Via Jacopo Riccati (bivio a Sud-Est dopo il Settore Viola) -->
-                        <path d="M 792 200 L 945 455" stroke-width="18"/>
+                        <path d="M 609 251 L 745 420" stroke-width="18"/>
                         <!-- Via Fra' Giocondo -->
-                        <path d="M 1035 75 L 995 320" stroke-width="16"/>
+                        <path d="M 850 100 L 815 330" stroke-width="16"/>
                     </g>
 
                     <!-- CARREGGIATE PRINCIPALI DEL MERCATINO (SETTORI A-F CON COLORI NEUTRI NON SOVRAPPOSTI AGLI STATI) -->
@@ -821,19 +822,19 @@
                         <path d="M 503 298 L 568 525" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
 
                         <!-- SETTORE B (●): Borgo Cavour Est (davanti al Caffè Museo fino a Via Panciera/Cantarane) -->
-                        <path d="M 498 282 L 648 265" class="map-road-base" stroke="#334155" stroke-width="34"/>
-                        <path d="M 512 280 L 640 266" stroke="#818cf8" stroke-width="26" stroke-opacity="0.24"/>
-                        <path d="M 512 280 L 640 266" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
+                        <path d="M 498 282 L 542 284" class="map-road-base" stroke="#334155" stroke-width="34"/>
+                        <path d="M 502 283 L 540 284" stroke="#818cf8" stroke-width="26" stroke-opacity="0.24"/>
+                        <path d="M 502 283 L 540 284" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
 
                         <!-- SETTORE C (◆): Via Antonio Canova Ovest (da Via Panciera/Cantarane fino al bivio Via Riccati) -->
-                        <path d="M 648 265 L 792 200" class="map-road-base" stroke="#334155" stroke-width="34"/>
-                        <path d="M 658 260 L 784 204" stroke="#e879f9" stroke-width="26" stroke-opacity="0.22"/>
-                        <path d="M 658 260 L 784 204" stroke="#e879f9" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
+                        <path d="M 542 284 L 609 251 L 669 202" class="map-road-base" stroke="#334155" stroke-width="34"/>
+                        <path d="M 548 281 L 605 253" stroke="#e879f9" stroke-width="26" stroke-opacity="0.22"/>
+                        <path d="M 548 281 L 605 253" stroke="#e879f9" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
 
                         <!-- SETTORE D (⬡): Via Antonio Canova Est (oltre bivio Via Riccati -> Ca' da Noal) -->
-                        <path d="M 792 200 L 1035 242" class="map-road-base" stroke="#334155" stroke-width="34"/>
-                        <path d="M 805 202 L 1012 238" stroke="#2dd4bf" stroke-width="26" stroke-opacity="0.22"/>
-                        <path d="M 805 202 L 1012 238" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
+                        <path d="M 669 202 L 790 227" class="map-road-base" stroke="#334155" stroke-width="34"/>
+                        <path d="M 677 204 L 770 223" stroke="#2dd4bf" stroke-width="26" stroke-opacity="0.22"/>
+                        <path d="M 677 204 L 770 223" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.8"/>
                     </g>
 
                     <!-- ETICHETTE TOPOGRAFICHE E PUNTI DI RIFERIMENTO PER ESPOSITORI -->
@@ -855,13 +856,13 @@
                         <text x="275" y="425" fill="#7dd3fc" text-anchor="middle" transform="rotate(-5 275 425)" font-size="10">[A] Borgo Camillo Benso Conte di Cavour</text>
                         <text x="472" y="135" fill="#cbd5e1" text-anchor="middle" transform="rotate(86 472 135)" font-size="9.5">[F] Via A. Caccianiga</text>
                         <text x="515" y="445" fill="#c4b5fd" text-anchor="middle" transform="rotate(73 515 445)" font-size="9.5">[E] Via San Liberale</text>
-                        <text x="580" y="302" fill="#a5b4fc" text-anchor="middle" transform="rotate(-6 580 302)" font-size="8.5">[B] Borgo Cavour Est</text>
-                        <text x="720" y="135" fill="#64748b" text-anchor="middle" transform="rotate(-55 720 135)" font-size="8.5">Via Panciera</text>
-                        <text x="682" y="440" fill="#64748b" text-anchor="middle" transform="rotate(77 682 440)" font-size="8.5">Via Cantarane</text>
-                        <text x="722" y="218" fill="#f0abfc" text-anchor="middle" transform="rotate(-24 722 218)" font-size="9">[C] Via Canova</text>
-                        <text x="868" y="345" fill="#64748b" text-anchor="middle" transform="rotate(58 868 345)" font-size="9">Via Jacopo Riccati</text>
-                        <text id="map-static-cadanoal" x="932" y="148" fill="#d8b4fe" text-anchor="middle" transform="rotate(11 932 148)" font-size="10.5">Ca' da Noal</text>
-                        <text x="910" y="268" fill="#5eead4" text-anchor="middle" transform="rotate(11 910 268)" font-size="9.5">[D] Via Antonio Canova</text>
+                        <text x="522" y="312" fill="#a5b4fc" text-anchor="middle" transform="rotate(1 522 312)" font-size="8.5">[B] Borgo Cavour Est</text>
+                        <text x="598" y="210" fill="#64748b" text-anchor="middle" transform="rotate(-55 598 210)" font-size="8.5">Via Panciera</text>
+                        <text x="560" y="380" fill="#64748b" text-anchor="middle" transform="rotate(79 560 380)" font-size="8.5">Via Cantarane</text>
+                        <text x="590" y="285" fill="#f0abfc" text-anchor="middle" transform="rotate(-26 590 285)" font-size="9">[C] Via Canova</text>
+                        <text x="690" y="340" fill="#64748b" text-anchor="middle" transform="rotate(52 690 340)" font-size="9">Via Jacopo Riccati</text>
+                        <text id="map-static-cadanoal" x="775" y="150" fill="#d8b4fe" text-anchor="middle" transform="rotate(12 775 150)" font-size="10.5">Ca' da Noal</text>
+                        <text x="740" y="270" fill="#5eead4" text-anchor="middle" transform="rotate(12 740 270)" font-size="9.5">[D] Via Antonio Canova</text>
                         <text x="985" y="465" fill="#38bdf8" text-anchor="middle" transform="rotate(-46 985 465)" font-size="9.5">〰 Roggia Siletto</text>
                     </g>
 
@@ -1539,6 +1540,17 @@
                             <textarea id="vend-rules" rows="5" class="bg-slate-900 border border-slate-700 focus:border-sky-400 rounded-lg px-3 py-2 text-xs text-white outline-none w-full mt-1" placeholder="Scarico dalle 7:00 alle 8:30&#10;Furgoni al parcheggio Autootje&#10;Lasciare libero il passaggio dei soccorsi" onchange="setVendorSetting('vendorRules', this.value)"></textarea></label>
                     </div>
                     <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2.5">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-emerald-300">☁ Collegamento Firebase</h4>
+                        <p id="fb-status" class="text-[11px] text-slate-300 leading-snug"></p>
+                        <input id="fb-email" type="email" autocomplete="username" placeholder="Email organizzatore" class="bg-slate-900 border border-slate-700 focus:border-sky-400 rounded-lg px-3 py-2 text-xs text-white outline-none w-full">
+                        <input id="fb-pass" type="password" autocomplete="current-password" placeholder="Password" class="bg-slate-900 border border-slate-700 focus:border-sky-400 rounded-lg px-3 py-2 text-xs text-white outline-none w-full">
+                        <div class="flex gap-2">
+                            <button onclick="fbSignIn()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">Accedi</button>
+                            <button onclick="fbSignOut()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition">Esci</button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-snug">Gli spuntisti usano la stessa email e password: così vedono in tempo reale presenze e pagamenti.</p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col gap-2.5">
                         <button onclick="printQrSheet()" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition text-left">🖨 Stampa i QR di tutti i banchi (12 per foglio)</button>
                         <button onclick="openVendorTestPage()" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition text-left">👁 Apri la pagina espositore del banco selezionato (prova)</button>
                         <button onclick="regenerateVendorCodes()" class="bg-rose-950/70 hover:bg-rose-900/70 text-rose-200 border border-rose-500/40 font-bold text-xs px-4 py-2.5 rounded-xl transition text-left">🔑 Rigenera TUTTI i codici (i vecchi link e QR smettono di funzionare)</button>
@@ -1572,7 +1584,7 @@
                             <label class="flex items-center gap-2 text-[11px] text-slate-400"><span class="w-24 shrink-0">Rotazione °</span><input id="bg-rot" type="range" min="-45" max="45" step="0.5" oninput="setMapBg('rot', this.value)" class="flex-1 accent-sky-400"></label>
                             <label class="flex items-center gap-2 text-[11px] text-slate-400"><span class="w-24 shrink-0">Sposta ↔</span><input id="bg-x" type="range" min="-500" max="500" step="1" oninput="setMapBg('x', this.value)" class="flex-1 accent-sky-400"></label>
                             <label class="flex items-center gap-2 text-[11px] text-slate-400"><span class="w-24 shrink-0">Sposta ↕</span><input id="bg-y" type="range" min="-400" max="400" step="1" oninput="setMapBg('y', this.value)" class="flex-1 accent-sky-400"></label>
-                            <div class="flex flex-wrap gap-1.5 pt-1 items-center"><span class="text-[11px] text-slate-400 w-full">Ritocco fine (sposta, ingrandisci, ruota a piccoli passi):</span><button onclick="nudgeMapBg('x', -2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">◀</button><button onclick="nudgeMapBg('x', 2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▶</button><button onclick="nudgeMapBg('y', -2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▲</button><button onclick="nudgeMapBg('y', 2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▼</button><button onclick="nudgeMapBg('scale', 1)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">＋</button><button onclick="nudgeMapBg('scale', -1)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">－</button><button onclick="nudgeMapBg('rot', 0.5)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">↻</button><button onclick="nudgeMapBg('rot', -0.5)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">↺</button><button onclick="resetMapBgPos()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">⟲ Azzera</button></div>
+                            <div class="flex flex-wrap gap-1.5 pt-1 items-center"><span class="text-[11px] text-slate-400 w-full">Ritocco fine (sposta, ingrandisci, ruota a piccoli passi):</span><button onclick="nudgeMapBg('x', -2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">◀</button><button onclick="nudgeMapBg('x', 2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▶</button><button onclick="nudgeMapBg('y', -2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▲</button><button onclick="nudgeMapBg('y', 2)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">▼</button><button onclick="nudgeMapBg('scale', 1)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">＋</button><button onclick="nudgeMapBg('scale', -1)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">－</button><button onclick="nudgeMapBg('rot', 0.5)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">↻</button><button onclick="nudgeMapBg('rot', -0.5)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">↺</button><button onclick="applyBgPreset()" class="bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/40 font-bold text-xs px-3 py-2 rounded-xl">🎯 Valori consigliati (screenshot ampio Borgo Cavour)</button><button onclick="resetMapBgPos()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">⟲ Azzera</button></div>
                             <div class="flex gap-2 pt-1">
                                 <button onclick="toggleMapBg()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl">👁 Mostra / nascondi</button>
                                 <button onclick="removeMapBg()" class="bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs px-3 py-2 rounded-xl">🗑 Rimuovi</button>
@@ -1728,9 +1740,9 @@
                 landmarkStart: '⬅ Incrocio Centrale',
                 landmarkEnd: 'Bivio Via Jacopo Riccati ➡',
                 roadDirectionHint: 'Proseguimento est dopo l’incrocio',
-                sideAGeo: { x1: 518, y1: 291, x2: 634, y2: 278, angle: -6 },
-                sideBGeo: { x1: 516, y1: 267, x2: 632, y2: 254, angle: -6 },
-                focusCenter: { x: 576, y: 272, zoom: 2.6 }
+                sideAGeo: { x1: 504, y1: 296, x2: 544, y2: 297, angle: 1 },
+                sideBGeo: { x1: 504, y1: 271, x2: 544, y2: 272, angle: 1 },
+                focusCenter: { x: 524, y: 284, zoom: 3.2 }
             },
             {
                 id: 'purple',
@@ -1755,9 +1767,9 @@
                 landmarkStart: '⬅ Bivio Via Riccati',
                 landmarkEnd: 'Incrocio Via Panciera / Orsoline ➡',
                 roadDirectionHint: 'Collegamento verso Ca’ da Noal',
-                sideAGeo: { x1: 662, y1: 246, x2: 776, y2: 195, angle: -24 },
-                sideBGeo: { x1: 672, y1: 268, x2: 786, y2: 217, angle: -24 },
-                focusCenter: { x: 724, y: 232, zoom: 2.5 }
+                sideAGeo: { x1: 545.6, y1: 267.4, x2: 594.2, y2: 244.2, angle: -25.5 },
+                sideBGeo: { x1: 556.4, y1: 290.0, x2: 605.0, y2: 266.8, angle: -25.5 },
+                focusCenter: { x: 576, y: 262, zoom: 3.0 }
             },
             {
                 id: 'cyan',
@@ -1782,9 +1794,9 @@
                 landmarkStart: '⬅ Via Orsoline',
                 landmarkEnd: 'Direzione Via Fra’ Giocondo ➡',
                 roadDirectionHint: 'Tratto storico fronte musei civici',
-                sideAGeo: { x1: 814, y1: 189, x2: 1004, y2: 224, angle: 11 },
-                sideBGeo: { x1: 809, y1: 214, x2: 999, y2: 249, angle: 11 },
-                focusCenter: { x: 906, y: 218, zoom: 2.2 }
+                sideAGeo: { x1: 685.3, y1: 192.7, x2: 749.8, y2: 206.4, angle: 12 },
+                sideBGeo: { x1: 680.1, y1: 217.1, x2: 744.6, y2: 230.8, angle: 12 },
+                focusCenter: { x: 716, y: 210, zoom: 3.0 }
             },
             {
                 id: 'yellow',
@@ -2136,12 +2148,12 @@
         // Incroci (pillola grigia) e servizi (pillola colorata) al centro strada; t = posizione lungo il settore
         const DEFAULT_POINTS = [
             { kind: 'cross', name: 'V. Filzi',                      icon: '🔀', sectorId: 'red',    t: 0.26, color: '#94a3b8' },
-            { kind: 'cross', name: 'Incr. Caccianiga–S. Liberale',  icon: '🔀', sectorId: 'red',    t: 1.00, color: '#94a3b8' },
-            { kind: 'cross', name: 'Panciera / Cantarane',          icon: '🔀', sectorId: 'green',  t: 0.70, color: '#94a3b8' },
-            { kind: 'cross', name: 'Bivio Riccati',                 icon: '🔀', sectorId: 'purple', t: 0.10, color: '#94a3b8' },
-            { kind: 'svc',   name: 'Scarico merci',                 icon: '📦', sectorId: 'red',    t: 0.72, color: '#f59e0b' },
+            { kind: 'cross', name: 'Caccianiga / S. Liberale',  icon: '🔀', sectorId: 'red',    t: 0.95, color: '#94a3b8' },
+            { kind: 'cross', name: 'Panciera',          icon: '🔀', sectorId: 'purple',  t: 0, color: '#94a3b8' },
+            { kind: 'cross', name: 'Bivio Riccati',                 icon: '🔀', sectorId: 'purple', t: 1.0, color: '#94a3b8' },
+            { kind: 'svc',   name: 'Scarico merci',                 icon: '📦', sectorId: 'red',    t: 0.70, color: '#f59e0b' },
             { kind: 'svc',   name: 'DAE',                           icon: '❤️', sectorId: 'red',    t: 0.14, color: '#f43f5e' },
-            { kind: 'svc',   name: 'Furgoni (Autootje)',            icon: '🅿️', sectorId: 'red',    t: 0.50, color: '#38bdf8' },
+            { kind: 'svc',   name: 'Furgoni (Autootje)',            icon: '🅿️', sectorId: 'red',    t: 0.47, color: '#38bdf8' },
             { kind: 'svc',   name: 'Soccorso',                    icon: '🚑', sectorId: 'black',  t: 0.45, color: '#ef4444' },
             { kind: 'svc',   name: 'Soccorso',                    icon: '🚑', sectorId: 'yellow', t: 0.35, color: '#ef4444' }
         ];
@@ -2175,7 +2187,16 @@
         }
 
         function ensureLandmarks(force) {
-            if (Array.isArray(appState.mapPoints)) appState.mapPoints = appState.mapPoints.filter(p => !/^Porta (SS\.|Santi)/.test(p.name));
+            if (Array.isArray(appState.mapPoints)) {
+                appState.mapPoints = appState.mapPoints.filter(p => !/^Porta (SS\.|Santi)/.test(p.name));
+                appState.mapPoints.forEach(p => {
+                    if (p.name === 'Incr. Caccianiga–S. Liberale') { p.name = 'Caccianiga / S. Liberale'; p.t = 0.95; }
+                    else if (p.name === 'Panciera / Cantarane') { p.name = 'Panciera'; p.sectorId = 'purple'; p.t = 0; }
+                    else if (p.name === 'Scarico merci' && p.sectorId === 'red' && Math.abs(p.t - 0.72) < 0.001) { p.t = 0.70; }
+                    else if (p.name === 'Furgoni (Autootje)' && p.sectorId === 'red' && Math.abs(p.t - 0.5) < 0.001) { p.t = 0.47; }
+                    else if (p.name === 'Bivio Riccati' && p.sectorId === 'purple' && p.t < 1) { p.t = 1; }
+                });
+            }
             if (force || !Array.isArray(appState.mapPoints)) {
                 appState.mapPoints = DEFAULT_POINTS.map(p => ({ ...p, id: 'pt_' + Math.random().toString(36).slice(2, 8) }));
             }
@@ -2594,6 +2615,14 @@
             else if (f === 'rot') mapBg.rot = Math.max(-45, Math.min(45, +(mapBg.rot + d).toFixed(2)));
             else mapBg[f] = Math.max(-500, Math.min(500, mapBg[f] + d));
             renderBgControls(); saveMapBgDebounced();
+        }
+
+        // Valori calcolati per lo screenshot largo di Google Maps (Borgo Cavour da Via Filzi a Via Antonio Canova, 1847x505 px)
+        function applyBgPreset() {
+            if (!mapBg) return;
+            Object.assign(mapBg, { x: -151.3, y: -49.8, scale: 0.643, rot: 3.4 });
+            renderBgControls(); saveMapBgDebounced();
+            showToast('🎯 Sfondo allineato: ritocca con le frecce se serve', 'success');
         }
 
         function resetMapBgPos() {
@@ -4811,17 +4840,149 @@ var qrcode = function() {
         const PUB_KEY = 'mercato_pub_v1', SIG_KEY = 'mercato_sig_v1';
         let recSnap = null, logSource = '', undoingNow = false, undoBtnTimer = null, pubTimer = null;
 
-        // Punto unico di scambio dati con la pagina espositori. Oggi: locale (stesso dispositivo).
-        // Con Firebase: publishAll scrive un documento per codice, readSignals/onSignalsChanged leggono le segnalazioni.
+        // Punto unico di scambio dati con la pagina espositori e con gli altri dispositivi.
+        // Senza firebase-config.js funziona in LOCALE (solo prove); con la configurazione usa Firestore.
+        const LASTPUB_KEY = 'mercato_lastpub_v1';
+        let applyingRemote = false;
+
+        function loadScripts(urls) {
+            return urls.reduce((p, u) => p.then(() => new Promise((res, rej) => {
+                const el = document.createElement('script');
+                el.src = u; el.onload = res; el.onerror = () => rej(new Error('script ' + u));
+                document.head.appendChild(el);
+            })), Promise.resolve());
+        }
+
+        function canon(o) {
+            // Il Realtime Database non conserva null, undefined, array e oggetti vuoti: li ignoriamo nel confronto
+            if (Array.isArray(o)) return o.length ? '[' + o.map(canon).join(',') + ']' : 'null';
+            if (o && typeof o === 'object') {
+                const ks = Object.keys(o).filter(k => canon(o[k]) !== 'null').sort();
+                return ks.length ? '{' + ks.map(k => JSON.stringify(k) + ':' + canon(o[k])).join(',') + '}' : 'null';
+            }
+            return o === undefined || o === null ? 'null' : JSON.stringify(o);
+        }
+
         const Store = {
-            mode: 'local',
-            publishAll(map) { try { localStorage.setItem(PUB_KEY, JSON.stringify(map)); } catch (e) {} return Promise.resolve(); },
-            readSignals() { try { return JSON.parse(localStorage.getItem(SIG_KEY) || '{}'); } catch (e) { return {}; } },
+            mode: 'local', db: null, auth: null, user: null, sigCache: {}, sigCb: null, unsub: [], applyTimer: null,
+            async init() {
+                const cfg = window.FIREBASE_CONFIG;
+                if (!cfg || !cfg.projectId || !cfg.databaseURL) return;
+                try {
+                    const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+                    await loadScripts([base + 'firebase-app-compat.js', base + 'firebase-database-compat.js', base + 'firebase-auth-compat.js']);
+                    firebase.initializeApp(cfg);
+                    this.db = firebase.database();
+                    this.auth = firebase.auth();
+                    this.mode = 'firebase';
+                    this.auth.onAuthStateChanged(u => {
+                        this.user = u;
+                        if (u) this.startListeners(); else this.stopListeners();
+                        refreshFirebaseStatus();
+                        schedulePublish();
+                    });
+                } catch (e) { console.warn('Firebase non disponibile: modalità locale', e); this.mode = 'local'; }
+                refreshFirebaseStatus();
+            },
+            signIn(email, pw) { return this.auth.signInWithEmailAndPassword(email, pw); },
+            signOut() { return this.auth.signOut(); },
+            stopListeners() { this.unsub.forEach(f => { try { f(); } catch (e) {} }); this.unsub = []; },
+            startListeners() {
+                this.stopListeners();
+                // segnalazioni degli espositori
+                const sigRef = this.db.ref('sig').orderByChild('at').limitToLast(200);
+                const sigH = sigRef.on('value', snap => {
+                    const m = {};
+                    snap.forEach(ch => {
+                        const v = ch.val();
+                        if (v && v.code && v.at) (m[v.code] = m[v.code] || []).push({ id: ch.key, type: v.type, at: v.at });
+                    });
+                    this.sigCache = m;
+                    if (this.sigCb) this.sigCb();
+                }, e => console.warn('sig', e));
+                this.unsub.push(() => sigRef.off('value', sigH));
+                // stato dei banchi condiviso tra i dispositivi (organizzatore e spuntisti)
+                const slotsRef = this.db.ref('slots');
+                slotsRef.once('value').then(snap => {
+                    if (!this.user) return;
+                    if (!snap.exists()) this.pushRecords(Object.keys(appState.slotRecords).map(k => [k, appState.slotRecords[k]]));
+                    const onRec = ch => {
+                        const rec = ch.val(), k = ch.key, local = appState.slotRecords;
+                        if (!rec || canon(local[k]) === canon(rec)) return;
+                        local[k] = rec;
+                        clearTimeout(this.applyTimer);
+                        this.applyTimer = setTimeout(applyRemoteRecords, 150);
+                    };
+                    const h1 = slotsRef.on('child_added', onRec), h2 = slotsRef.on('child_changed', onRec);
+                    this.unsub.push(() => { slotsRef.off('child_added', h1); slotsRef.off('child_changed', h2); });
+                }).catch(e => console.warn('slots', e));
+            },
+            pushRecords(list) {
+                if (this.mode !== 'firebase' || !this.user || !list.length) return;
+                for (let i = 0; i < list.length; i += 150) {
+                    const upd = {};
+                    list.slice(i, i + 150).forEach(([k, rec]) => { upd['slots/' + k] = JSON.parse(JSON.stringify(rec)); });
+                    this.db.ref().update(upd).catch(e => console.warn('push', e));
+                }
+            },
+            async publishAll(perCode, common) {
+                if (this.mode === 'local') {
+                    const m = {};
+                    Object.entries(perCode).forEach(([c, d]) => { m[c] = { ...common, ...d }; });
+                    try { localStorage.setItem(PUB_KEY, JSON.stringify(m)); } catch (e) {}
+                    return;
+                }
+                if (!this.user) return;
+                let last = {};
+                try { last = JSON.parse(localStorage.getItem(LASTPUB_KEY) || '{}'); } catch (e) {}
+                const strip = o => canon({ ...o, at: 0 });
+                const ops = {};
+                Object.entries(perCode).forEach(([c, d]) => { if (last[c] !== strip(d)) ops['pub/' + c] = { ...JSON.parse(JSON.stringify(d)), at: Date.now() }; });
+                Object.keys(last).forEach(c => { if (c !== '_common' && !perCode[c]) ops['pub/' + c] = null; });
+                if (last._common !== strip(common)) ops['pub/_common'] = { ...JSON.parse(JSON.stringify(common)), at: Date.now() };
+                const keys = Object.keys(ops);
+                for (let i = 0; i < keys.length; i += 100) {
+                    const chunk = {};
+                    keys.slice(i, i + 100).forEach(k => { chunk[k] = ops[k]; });
+                    await this.db.ref().update(chunk);
+                }
+                const nl = { _common: strip(common) };
+                Object.entries(perCode).forEach(([c, d]) => { nl[c] = strip(d); });
+                try { localStorage.setItem(LASTPUB_KEY, JSON.stringify(nl)); } catch (e) {}
+            },
+            readSignals() {
+                if (this.mode === 'firebase') return this.sigCache;
+                try { return JSON.parse(localStorage.getItem(SIG_KEY) || '{}'); } catch (e) { return {}; }
+            },
             onSignalsChanged(cb) {
+                this.sigCb = cb;
                 window.addEventListener('storage', e => { if (e.key === SIG_KEY) cb(); });
                 setInterval(cb, 5000);
             }
         };
+
+        function applyRemoteRecords() {
+            applyingRemote = true;
+            try { rebuildActiveStalls(); saveState(); renderAll(); } finally { applyingRemote = false; }
+        }
+
+        function refreshFirebaseStatus() {
+            const el = document.getElementById('fb-status');
+            if (!el) return;
+            if (Store.mode !== 'firebase') el.textContent = '⚠ Firebase non collegato: modalità LOCALE (compila firebase-config.js e ricarica).';
+            else if (!Store.user) el.textContent = '🔒 Firebase pronto: accedi con l’account organizzatore.';
+            else el.textContent = '✔ Collegato a Firebase come ' + (Store.user.email || 'utente') + '. Stato banchi condiviso tra i dispositivi.';
+            const m = document.getElementById('vendors-mode');
+            if (m) m.textContent = Store.mode === 'firebase' ? '' : '⚠ Collegamento LOCALE: gli espositori vedono i dati solo sullo stesso dispositivo.';
+        }
+
+        function fbSignIn() {
+            const e = document.getElementById('fb-email').value.trim(), p = document.getElementById('fb-pass').value;
+            if (!Store.auth) { showToast('Firebase non collegato', 'danger'); return; }
+            Store.signIn(e, p).then(() => { document.getElementById('fb-pass').value = ''; showToast('✔ Accesso eseguito', 'success'); })
+                .catch(err => showToast('Accesso non riuscito: ' + (err.code || err.message), 'danger'));
+        }
+        function fbSignOut() { if (Store.auth) Store.signOut(); }
 
         function genVendorCode() {
             const a = new Uint8Array(10);
@@ -4862,70 +5023,13 @@ var qrcode = function() {
             saveState();
         }
 
-        function renderVendorsPanel() {
-            const g = id => document.getElementById(id);
-            if (g('vend-base')) g('vend-base').value = appState.vendorBaseUrl || '';
-            if (g('vend-phone')) g('vend-phone').value = appState.organizerPhone || '';
-            if (g('vend-rules')) g('vend-rules').value = appState.vendorRules || '';
-            if (g('vendors-mode')) g('vendors-mode').textContent = Store.mode === 'local'
-                ? '⚠ Collegamento LOCALE: gli espositori vedono i dati solo sullo stesso dispositivo. Per i loro telefoni serve Firebase.'
-                : '✔ Collegato a Firebase.';
-        }
 
         function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publishPublicSnapshots, 700); }
 
-        function publishPublicSnapshots() {
-            const map = {};
-            const bc = (appState.broadcasts || []).slice(-3).reverse().map(b => ({ text: b.text || b.message || '', time: b.time || '' }));
-            activeStallsList.forEach(st => {
-                const rec = appState.slotRecords[st.slotKey];
-                if (!rec || !rec.code) return;
-                const grp = getMergedGroupStalls(st);
-                const sec = SECTORS_CONFIG.find(x => x.id === st.sectorId) || {};
-                map[rec.code] = {
-                    v: 1, num: st.numberStr, group: grp.isMerged ? getMergedGroupLabel(grp.members) : '',
-                    sector: st.sectorTitle, secColor: sec.colorHex || '', where: st.landmarkDesc || '',
-                    operator: st.operator === 'Posto Disponibile' ? '' : st.operator,
-                    status: st.status, note: rec.vendorNote || '', paid: !!st.paid,
-                    fee: st.isMerged ? st.mergedGroupFee : getStallEffectiveFee(st),
-                    msg: rec.directMessage ? { text: rec.directMessage.text || rec.directMessage.message || '', time: rec.directMessage.time || '', read: !!rec.directMessage.read } : null,
-                    broadcasts: bc, date: appState.editionDate || '', organizerPhone: appState.organizerPhone || '',
-                    rules: appState.vendorRules || '', at: Date.now()
-                };
-            });
-            Store.publishAll(map);
-        }
 
         const STATUS_LABEL = { libero: 'Libero', assente: 'Preavvisato', occupato: 'Presente' };
         const SIGNAL_LABEL = { arrivato: 'è arrivato', ritardo: 'arriva in ritardo', non_vengo: 'non viene oggi', letto: 'ha letto il messaggio' };
 
-        function processVendorSignals() {
-            const all = Store.readSignals();
-            const seen = new Set(appState.seenSignalIds || []);
-            let changed = false;
-            Object.entries(all).forEach(([code, list]) => {
-                (list || []).forEach(sig => {
-                    if (seen.has(sig.id)) return;
-                    seen.add(sig.id);
-                    const key = Object.keys(appState.slotRecords).find(k => appState.slotRecords[k].code === code);
-                    const st = key && activeStallsList.find(x => x.slotKey === key);
-                    if (!st) return;
-                    const grp = getMergedGroupStalls(st);
-                    let next = null, note = '';
-                    if (sig.type === 'arrivato') next = 'occupato';
-                    else if (sig.type === 'ritardo') { next = 'assente'; note = 'Arriva in ritardo'; }
-                    else if (sig.type === 'non_vengo') { next = 'assente'; note = 'Ha comunicato che non viene'; }
-                    else if (sig.type === 'letto') { const r = appState.slotRecords[key]; if (r.directMessage) r.directMessage.read = true; }
-                    logSource = 'Espositore';
-                    if (next) grp.members.forEach(m => { const r = appState.slotRecords[m.slotKey]; r.status = next; r.vendorNote = note; });
-                    changed = true;
-                    showToast(`📲 Banco #${st.numberStr} ${st.operator !== 'Posto Disponibile' ? '(' + st.operator + ') ' : ''}${SIGNAL_LABEL[sig.type] || sig.type}`, sig.type === 'non_vengo' ? 'danger' : 'amber');
-                });
-            });
-            appState.seenSignalIds = [...seen].slice(-400);
-            if (changed) { saveState(); rebuildActiveStalls(); renderAll(); }
-            logSource = '';
-        }
 
         /* --- Registro modifiche + annulla (confronto automatico dei record a ogni salvataggio) --- */
         function snapRecs() {
@@ -4951,27 +5055,6 @@ var qrcode = function() {
             return st ? st.numberStr : k;
         }
 
-        function logChanges() {
-            const cur = snapRecs();
-            if (!recSnap || undoingNow) { recSnap = cur; return; }
-            const items = [];
-            Object.keys(cur).forEach(k => {
-                if (recSnap[k] === cur[k]) return;
-                const b = recSnap[k] ? JSON.parse(recSnap[k]) : null;
-                const d = describeChange(b, JSON.parse(cur[k]));
-                if (d) items.push({ k, before: b, d, n: stallNumFromKey(k) });
-            });
-            recSnap = cur;
-            if (!items.length) return;
-            const entry = { id: Date.now() + Math.random().toString(36).slice(2, 5), t: Date.now(), src: logSource, items };
-            logSource = '';
-            appState.actionLog = appState.actionLog || [];
-            appState.actionLog.unshift(entry);
-            if (appState.actionLog.length > 300) appState.actionLog.length = 300;
-            let total = 0;
-            appState.actionLog = appState.actionLog.filter(e => (total += e.items.length) <= 1500);
-            if (!entry.src) showUndoButton(entry);
-        }
 
         function entrySummary(e) {
             return e.items.length === 1 ? `Banco #${e.items[0].n} — ${e.items[0].d}` : `${e.items.length} banchi — ${e.items[0].d}`;
@@ -5020,6 +5103,96 @@ var qrcode = function() {
                     </div>
                     <button onclick="undoLastChange('${e.id}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-800 shrink-0">↩ Annulla</button>
                 </div>`).join('') : '<p class="text-xs text-slate-500">Nessuna modifica registrata.</p>';
+        }
+
+
+        function publishPublicSnapshots() {
+            const perCode = {};
+            activeStallsList.forEach(st => {
+                const rec = appState.slotRecords[st.slotKey];
+                if (!rec || !rec.code) return;
+                const grp = getMergedGroupStalls(st);
+                const sec = SECTORS_CONFIG.find(x => x.id === st.sectorId) || {};
+                perCode[rec.code] = {
+                    v: 1, num: st.numberStr, group: grp.isMerged ? getMergedGroupLabel(grp.members) : '',
+                    sector: st.sectorTitle, secColor: sec.colorHex || '', where: st.landmarkDesc || '',
+                    operator: st.operator === 'Posto Disponibile' ? '' : st.operator,
+                    status: st.status, note: rec.vendorNote || '', paid: !!st.paid,
+                    fee: st.isMerged ? st.mergedGroupFee : getStallEffectiveFee(st),
+                    msg: rec.directMessage ? { text: rec.directMessage.text || rec.directMessage.message || '', time: rec.directMessage.time || '', read: !!rec.directMessage.read } : null
+                };
+            });
+            const common = {
+                broadcasts: (appState.broadcasts || []).slice(-3).reverse().map(b => ({ text: b.text || b.message || '', time: b.time || '' })),
+                date: appState.editionDate || '', organizerPhone: appState.organizerPhone || '', rules: appState.vendorRules || ''
+            };
+            Store.publishAll(perCode, common).catch(e => console.warn('publish', e));
+        }
+
+        function processVendorSignals() {
+            const all = Store.readSignals();
+            if (appState.signalsSince == null) appState.signalsSince = Date.now() - 600000;
+            const seen = new Set(appState.seenSignalIds || []);
+            const fresh = [];
+            Object.entries(all).forEach(([code, list]) => (list || []).forEach(sig => {
+                if (!seen.has(sig.id) && sig.at > appState.signalsSince) fresh.push({ code, ...sig });
+            }));
+            if (!fresh.length) return;
+            fresh.sort((a, b) => a.at - b.at);
+            let changed = false;
+            fresh.forEach(sig => {
+                seen.add(sig.id);
+                appState.signalsSince = Math.max(appState.signalsSince, sig.at);
+                const key = Object.keys(appState.slotRecords).find(k => appState.slotRecords[k].code === sig.code);
+                const st = key && activeStallsList.find(x => x.slotKey === key);
+                if (!st) return;
+                const grp = getMergedGroupStalls(st);
+                let next = null, note = '';
+                if (sig.type === 'arrivato') next = 'occupato';
+                else if (sig.type === 'ritardo') { next = 'assente'; note = 'Arriva in ritardo'; }
+                else if (sig.type === 'non_vengo') { next = 'assente'; note = 'Ha comunicato che non viene'; }
+                else if (sig.type === 'letto') { const r = appState.slotRecords[key]; if (r.directMessage) r.directMessage.read = true; }
+                logSource = 'Espositore';
+                if (next) grp.members.forEach(m => { const r = appState.slotRecords[m.slotKey]; r.status = next; r.vendorNote = note; });
+                changed = true;
+                showToast(`📲 Banco #${st.numberStr} ${st.operator !== 'Posto Disponibile' ? '(' + st.operator + ') ' : ''}${SIGNAL_LABEL[sig.type] || sig.type}`, sig.type === 'non_vengo' ? 'danger' : 'amber');
+            });
+            appState.seenSignalIds = [...seen].slice(-400);
+            if (changed) { saveState(); rebuildActiveStalls(); renderAll(); }
+            logSource = '';
+        }
+
+        function logChanges() {
+            const cur = snapRecs();
+            const prev = recSnap;
+            recSnap = cur;
+            if (!prev) return;
+            const changed = Object.keys(cur).filter(k => prev[k] !== cur[k]);
+            if (changed.length && !applyingRemote) Store.pushRecords(changed.map(k => [k, JSON.parse(cur[k])]));
+            if (undoingNow || applyingRemote) return;
+            const items = [];
+            changed.forEach(k => {
+                const b = prev[k] ? JSON.parse(prev[k]) : null;
+                const d = describeChange(b, JSON.parse(cur[k]));
+                if (d) items.push({ k, before: b, d, n: stallNumFromKey(k) });
+            });
+            if (!items.length) return;
+            const entry = { id: Date.now() + Math.random().toString(36).slice(2, 5), t: Date.now(), src: logSource, items };
+            logSource = '';
+            appState.actionLog = appState.actionLog || [];
+            appState.actionLog.unshift(entry);
+            if (appState.actionLog.length > 300) appState.actionLog.length = 300;
+            let total = 0;
+            appState.actionLog = appState.actionLog.filter(e => (total += e.items.length) <= 1500);
+            if (!entry.src) showUndoButton(entry);
+        }
+
+        function renderVendorsPanel() {
+            const g = id => document.getElementById(id);
+            if (g('vend-base')) g('vend-base').value = appState.vendorBaseUrl || '';
+            if (g('vend-phone')) g('vend-phone').value = appState.organizerPhone || '';
+            if (g('vend-rules')) g('vend-rules').value = appState.vendorRules || '';
+            refreshFirebaseStatus();
         }
 
         /* --- Stampa QR dei banchi --- */
@@ -5084,6 +5257,7 @@ var qrcode = function() {
             appState.role = 'admin';
             recSnap = snapRecs();
             Store.onSignalsChanged(processVendorSignals);
+            Store.init();
             setTimeout(() => { schedulePublish(); processVendorSignals(); }, 1200);
             if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
         }
