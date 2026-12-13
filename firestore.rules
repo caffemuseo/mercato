@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Dati di ogni banco: si leggono solo conoscendo il codice segreto (nessun elenco)
+    match /pub/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if request.auth != null;
+    }
+
+    // Segnalazioni degli espositori (senza accesso): arrivato / ritardo / non vengo / letto
+    match /sig/{id} {
+      allow read: if request.auth != null;
+      allow update, delete: if request.auth != null;
+      allow create: if request.auth != null
+        || (request.resource.data.keys().hasOnly(['code', 'type', 'at'])
+            && request.resource.data['type'] in ['arrivato', 'ritardo', 'non_vengo', 'letto']
+            && request.resource.data.code is string
+            && request.resource.data.code.size() == 10
+            && request.resource.data.at == request.time
+            && exists(/databases/$(database)/documents/pub/$(request.resource.data.code)));
+    }
+
+    // Stato dei banchi condiviso tra organizzatore e spuntisti
+    match /slots/{key} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
