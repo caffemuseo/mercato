@@ -637,43 +637,25 @@
         </div>
 
         <!-- Scheda Orientamento "SEI QUI" per il Banco Evidenziato -->
-        <div id="map-pin-info-card" class="hidden bg-slate-900 border-2 border-amber-400 rounded-2xl p-3.5 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 font-mono font-black text-base flex items-center justify-center shrink-0 shadow-lg" id="map-pin-number">
-                    #77
-                </div>
-                <div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Posizione Evidenziata</span>
-                        <span id="map-pin-sector-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded">Settore Rosso</span>
-                        <span id="map-pin-status-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded">Libero</span>
-                    </div>
-                    <div id="map-pin-operator" class="text-sm font-black text-white mt-1">Operatore</div>
-                    <p id="map-pin-landmark-desc" class="text-xs text-sky-300 font-semibold mt-0.5 leading-snug">
-                        Riferimento stradale esatto...
-                    </p>
-                </div>
+        <div id="map-pin-info-card" class="hidden bg-slate-900 border-2 border-amber-400 rounded-xl p-2 shadow-2xl flex flex-col gap-1">
+            <!-- RIGA UNICA compatta: numero + stato + operatore + azioni. Su cellulare non copre più la mappa. -->
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-mono font-black text-sm flex items-center justify-center shrink-0 shadow" id="map-pin-number">#77</div>
+                <span id="map-pin-status-badge" class="text-[11px] font-black uppercase px-2 py-1 rounded shrink-0">Libero</span>
+                <div id="map-pin-operator" class="text-[13px] font-black text-white truncate max-w-[110px] sm:max-w-[220px] shrink-0">Operatore</div>
+                <button id="map-pin-btn-occ" onclick="quickSetHighlightedStallStatus('occupato')" class="bg-rose-600/25 text-rose-200 border border-rose-500/50 font-black text-[11px] px-2 py-2 rounded-lg transition shrink-0">✓ Presente</button>
+                <button id="map-pin-btn-abs" onclick="quickSetHighlightedStallStatus('assente')" class="bg-amber-500/20 text-amber-200 border border-dashed border-amber-500/70 font-black text-[11px] px-2 py-2 rounded-lg transition shrink-0">⏳ Preavv.</button>
+                <button id="map-pin-btn-free" onclick="quickSetHighlightedStallStatus('libero')" class="bg-emerald-600/25 text-emerald-200 border border-emerald-500/50 font-black text-[11px] px-2 py-2 rounded-lg transition shrink-0">○ Libero</button>
+                <button id="map-pin-btn-paid" onclick="quickToggleHighlightedStallPaid()" class="bg-slate-950 text-amber-300 border border-amber-400/50 font-black text-[11px] px-2 py-2 rounded-lg transition shrink-0">€25</button>
+                <button id="map-pin-btn-nearest-free" onclick="focusNearestFreeStall()" class="bg-emerald-600 text-white font-black text-[11px] px-2 py-2 rounded-lg border border-white/80 shadow transition shrink-0">📍 Vicino</button>
+                <button id="map-pin-open-detail-btn" onclick="openHighlightedStallModal()" class="bg-slate-800 text-white font-extrabold text-[11px] px-2 py-2 rounded-lg border border-slate-700 transition shrink-0">Scheda</button>
+                <button id="map-pin-details-btn" onclick="toggleMapPinDetails()" class="bg-slate-800 text-sky-300 font-black text-[11px] px-2 py-2 rounded-lg border border-slate-700 transition shrink-0" title="Mostra settore e riferimento">▸ Info</button>
+                <button onclick="clearMapHighlight()" class="bg-slate-950 text-slate-400 font-bold text-xs w-8 h-8 rounded-lg border border-slate-800 shrink-0">✕</button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 self-end sm:self-center shrink-0">
-                <button id="map-pin-btn-occ" onclick="quickSetHighlightedStallStatus('occupato')" class="bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/50 font-black text-[11px] px-2.5 py-2 rounded-xl transition">
-                    ✓ Presente
-                </button>
-                <button id="map-pin-btn-abs" onclick="quickSetHighlightedStallStatus('assente')" class="bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-dashed border-amber-500/70 font-black text-[11px] px-2.5 py-2 rounded-xl transition">
-                    ⏳ Preavv.
-                </button>
-                <button id="map-pin-btn-free" onclick="quickSetHighlightedStallStatus('libero')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-500/50 font-black text-[11px] px-2.5 py-2 rounded-xl transition">
-                    ○ Libero
-                </button>
-                <button id="map-pin-btn-paid" onclick="quickToggleHighlightedStallPaid()" class="bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/50 font-black text-[11px] px-2.5 py-2 rounded-xl transition">
-                    €25
-                </button>
-                <button id="map-pin-btn-nearest-free" onclick="focusNearestFreeStall()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[12px] px-3 py-3 rounded-xl border-2 border-white shadow-lg transition min-h-[48px]">📍 Libero vicino</button>
-                <button id="map-pin-open-detail-btn" onclick="openHighlightedStallModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs px-3 py-2 rounded-xl border border-slate-700 transition">
-                    Scheda
-                </button>
-                <button onclick="clearMapHighlight()" class="bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-white font-bold text-xs px-2.5 py-2 rounded-xl border border-slate-800">
-                    ✕
-                </button>
+            <!-- Dettagli nascosti di default: settore + riferimento stradale. Si aprono solo se servono. -->
+            <div id="map-pin-details" class="hidden px-1 pb-0.5 flex flex-col gap-0.5">
+                <span id="map-pin-sector-badge" class="text-[10px] font-black uppercase text-slate-300">Settore Rosso</span>
+                <p id="map-pin-landmark-desc" class="text-[11px] text-sky-300 font-semibold leading-snug">Riferimento stradale esatto...</p>
             </div>
         </div>
 
@@ -7086,13 +7068,13 @@ var qrcode = function() {
                 /* Dicitura UNICA: PRESENTE / PREAVVISO / LIBERO. */
                 if (target.status === 'occupato') {
                     statusBadge.textContent = '✓ ATTIVO: PRESENTE';
-                    statusBadge.className = 'text-[11px] font-black uppercase px-2.5 py-1 rounded bg-rose-600 text-white border-2 border-white shadow-[0_0_0_3px_#e11d48] status-hatch-occupied';
+                    statusBadge.className = 'text-[11px] font-black uppercase px-2 py-1 rounded bg-rose-600 text-white border-2 border-white shadow-[0_0_0_3px_#e11d48] status-hatch-occupied';
                 } else if (target.status === 'assente') {
                     statusBadge.textContent = '✓ ATTIVO: PREAVVISO';
-                    statusBadge.className = 'text-[11px] font-black uppercase px-2.5 py-1 rounded bg-amber-500 text-slate-950 border-2 border-white shadow-[0_0_0_3px_#f59e0b] status-hatch-absent';
+                    statusBadge.className = 'text-[11px] font-black uppercase px-2 py-1 rounded bg-amber-500 text-slate-950 border-2 border-white shadow-[0_0_0_3px_#f59e0b] status-hatch-absent';
                 } else {
                     statusBadge.textContent = '✓ ATTIVO: LIBERO';
-                    statusBadge.className = 'text-[11px] font-black uppercase px-2.5 py-1 rounded bg-emerald-500 text-white border-2 border-white shadow-[0_0_0_3px_#10b981]';
+                    statusBadge.className = 'text-[11px] font-black uppercase px-2 py-1 rounded bg-emerald-500 text-white border-2 border-white shadow-[0_0_0_3px_#10b981]';
                 }
                 /* Bottoni scheda: attivo pieno + bordo bianco + ATTIVO:, inattivi spenti. */
                 (function () {
@@ -7102,11 +7084,11 @@ var qrcode = function() {
                         libero: document.getElementById('map-pin-btn-free'),
                     };
                     const pinActive = {
-                        occupato: 'bg-rose-600 text-white border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#e11d48,0_6px_18px_rgba(225,29,72,.6)] min-h-[48px]',
-                        assente: 'bg-amber-500 text-slate-950 border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#f59e0b,0_6px_18px_rgba(245,158,11,.6)] min-h-[48px]',
-                        libero: 'bg-emerald-500 text-white border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#10b981,0_6px_18px_rgba(16,185,129,.6)] min-h-[48px]',
+                        occupato: 'bg-rose-600 text-white border-[3px] border-white font-black text-[11px] px-2 py-2 rounded-lg shadow-[0_0_0_2px_#e11d48] min-h-[40px]',
+                        assente: 'bg-amber-500 text-slate-950 border-[3px] border-white font-black text-[11px] px-2 py-2 rounded-lg shadow-[0_0_0_2px_#f59e0b] min-h-[40px]',
+                        libero: 'bg-emerald-500 text-white border-[3px] border-white font-black text-[11px] px-2 py-2 rounded-lg shadow-[0_0_0_2px_#10b981] min-h-[40px]',
                     };
-                    const pinIdle = 'bg-slate-900 text-slate-500 border border-dashed border-slate-700 font-bold text-[12px] px-3 py-3 rounded-xl opacity-40 min-h-[48px]';
+                    const pinIdle = 'bg-slate-900 text-slate-500 border border-dashed border-slate-700 font-bold text-[11px] px-2 py-2 rounded-lg opacity-40 min-h-[40px]';
                     const pinLabel = { occupato: 'PRESENTE', assente: 'PREAVV.', libero: 'LIBERO' };
                     Object.entries(pinBtns).forEach(([key, btn]) => {
                         if (!btn) return;
@@ -7129,6 +7111,10 @@ var qrcode = function() {
                 document.getElementById('map-pin-operator').textContent = `${target.operator} • ${target.sideLabel}`;
                 document.getElementById('map-pin-landmark-desc').textContent = target.landmarkDesc;
                 infoCard.classList.remove('hidden');
+                const _det = document.getElementById('map-pin-details');
+                const _detBtn = document.getElementById('map-pin-details-btn');
+                if (_det) _det.classList.add('hidden');
+                if (_detBtn) _detBtn.textContent = '▸ Info';
             }
 
             renderMapLandmarks();
@@ -7187,6 +7173,14 @@ var qrcode = function() {
             renderTopMap();
             focusMapOnStall(best.number);
             showToast(`📍 Libero più vicino: Banco #${best.numberStr}`, 'success');
+        }
+
+        function toggleMapPinDetails() {
+            const d = document.getElementById('map-pin-details');
+            const b = document.getElementById('map-pin-details-btn');
+            if (!d) return;
+            const open = d.classList.toggle('hidden');
+            if (b) b.textContent = open ? '▸ Info' : '▾ Info';
         }
 
         function openHighlightedStallModal() {
