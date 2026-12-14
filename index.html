@@ -430,6 +430,13 @@
                     </div>
                 </div>
 
+                <!-- Indicatore sincronizzazione: sempre visibile, in alto. Verde = arrivato su Firebase,
+                     giallo = sto inviando, rosso = NON arrivato (premi per riprovare). -->
+                <button id="sync-indicator" onclick="retrySyncNow()" class="flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/50 px-2 py-1 rounded-lg shrink-0" title="Stato sincronizzazione: premi per riprovare l'invio">
+                    <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 inline-block">●</span>
+                    <span id="sync-label" class="text-[11px] font-black text-emerald-300 whitespace-nowrap">Sincronizzato</span>
+                </button>
+
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <!-- Switch Vista Settori / Mappa Dall'Alto -->
                     <div class="flex items-center bg-slate-950 border border-slate-800 p-0.5 rounded-xl">
@@ -4997,6 +5004,9 @@ var qrcode = function() {
             if (Store.mode !== 'firebase') el.textContent = '⚠ Firebase non collegato: modalità LOCALE (compila firebase-config.js e ricarica).';
             else if (!Store.user) el.textContent = '🔒 Firebase pronto: accedi con l’account organizzatore.';
             else el.textContent = '✔ Collegato a Firebase come ' + (Store.user.email || 'utente') + '. Stato banchi condiviso tra i dispositivi.';
+            if (Store.mode !== 'firebase') setSyncState('local');
+            else if (!Store.user) setSyncState('error', 'Accedi per sincronizzare');
+            else if (syncState === 'error' || syncState === 'local') setSyncState('saved');
             const m = document.getElementById('vendors-mode');
             if (m) m.textContent = Store.mode === 'firebase' ? '' : '⚠ Collegamento LOCALE: gli espositori vedono i dati solo sullo stesso dispositivo.';
         }
@@ -5049,7 +5059,64 @@ var qrcode = function() {
         }
 
 
-        function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publishPublicSnapshots, 700); }
+                /* ===== INDICATORE SINCRONIZZAZIONE =====
+           saved   = verde, arrivato su Firebase (ora dell'ultimo invio riuscito)
+           pending = giallo lampeggiante, salvato sul telefono ma ancora in invio
+           error   = rosso, NON arrivato: premi la pill per riprovare
+           local   = grigio, modalità locale senza Firebase */
+        let syncState = 'saved';
+        let syncTimer = null;
+        let lastSyncAt = 0;
+        function setSyncState(state, detail) {
+            syncState = state;
+            if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            const pill = document.getElementById('sync-indicator');
+            if (!dot || !label || !pill) return;
+            const time = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            if (state === 'saved') {
+                lastSyncAt = Date.now();
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 inline-block';
+                label.textContent = 'Sincronizzato ' + time;
+                label.className = 'text-[11px] font-black text-emerald-300 whitespace-nowrap';
+                pill.className = 'flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/50 px-2 py-1 rounded-lg shrink-0';
+            } else if (state === 'pending') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 inline-block animate-pulse';
+                label.textContent = detail || 'Invio in corso…';
+                label.className = 'text-[11px] font-black text-amber-300 whitespace-nowrap';
+                pill.className = 'flex items-center gap-1.5 bg-amber-950/80 border border-amber-500/50 px-2 py-1 rounded-lg shrink-0';
+                /* Se dopo 8 secondi non è arrivata conferma, non restare giallo per sempre:
+                   diventa rosso, così te ne accorgi e premi per riprovare. */
+                syncTimer = setTimeout(() => {
+                    if (syncState === 'pending') setSyncState('error', 'Invio lento — premi per riprovare');
+                }, 8000);
+            } else if (state === 'error') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 inline-block animate-ping';
+                label.textContent = detail || 'Non sincronizzato';
+                label.className = 'text-[11px] font-black text-rose-300 whitespace-nowrap';
+                pill.className = 'flex items-center gap-1.5 bg-rose-950/80 border-2 border-rose-500 px-2 py-1 rounded-lg shrink-0';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0 inline-block';
+                label.textContent = 'Solo su questo telefono';
+                label.className = 'text-[11px] font-black text-slate-300 whitespace-nowrap';
+                pill.className = 'flex items-center gap-1.5 bg-slate-950 border border-slate-700 px-2 py-1 rounded-lg shrink-0';
+            }
+        }
+        function markSyncPending() {
+            if (!navigator.onLine) { setSyncState('error', 'Senza connessione — solo sul telefono'); return; }
+            setSyncState('pending', 'Salvato sul telefono • Invio…');
+        }
+        function retrySyncNow() {
+            if (!navigator.onLine) { setSyncState('error', 'Senza connessione — solo sul telefono'); showToast('Senza connessione: i dati restano solo su questo telefono, si inviano quando torna la rete', 'danger'); return; }
+            showToast('Riprovo la sincronizzazione…', 'info');
+            setSyncState('pending');
+            schedulePublish();
+        }
+        window.addEventListener('online', () => { showToast('Connessione tornata: invio i dati…', 'success'); retrySyncNow(); });
+        window.addEventListener('offline', () => setSyncState('error', 'Senza connessione — solo sul telefono'));
+
+function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publishPublicSnapshots, 700); }
 
 
         const STATUS_LABEL = { libero: 'Libero', assente: 'Preavvisato', occupato: 'Presente' };
@@ -5152,7 +5219,12 @@ var qrcode = function() {
                 broadcasts: (appState.broadcasts || []).slice(-3).reverse().map(b => ({ text: b.text || b.message || '', time: b.time || '' })),
                 date: appState.editionDate || '', organizerPhone: appState.organizerPhone || '', rules: appState.vendorRules || ''
             };
-            Store.publishAll(perCode, common).catch(e => console.warn('publish', e));
+            if (Store.mode !== 'firebase') { setSyncState('local'); return; }
+            if (!Store.user) { setSyncState('error', 'Accedi per sincronizzare'); return; }
+            setSyncState('pending');
+            Promise.resolve(Store.publishAll(perCode, common))
+                .then(() => setSyncState('saved'))
+                .catch(e => { console.warn('publish', e); setSyncState('error', 'Invio non riuscito — premi per riprovare'); });
         }
 
         function processVendorSignals() {
@@ -5858,6 +5930,9 @@ var qrcode = function() {
                 logChanges();
                 appState.changesSinceBackup = (appState.changesSinceBackup || 0) + 1;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                /* Salvato sul telefono SUBITO (localStorage), ma Firebase è ancora in invio:
+                   il pallino diventa giallo finché publishPublicSnapshots non conferma. */
+                markSyncPending();
                 schedulePublish();
                 const nowMs = Date.now();
                 if (nowMs - lastAutoSaveAt > 300000) {
