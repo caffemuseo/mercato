@@ -9,182 +9,178 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0b1220">
 <style>
-:root{--bg:#0b1220;--card:#121c31;--line:#26344f;--tx:#f1f5f9;--mut:#94a3b8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--sky:#38bdf8}
+:root{--bg:#0b1220;--card:#121c31;--line:#26344f;--tx:#f1f5f9;--mut:#94a3b8;--ok:#10b981;--bad:#ef4444;--sky:#38bdf8}
 @media (prefers-color-scheme:light){:root{--bg:#eef2f7;--card:#fff;--line:#cbd5e1;--tx:#0f172a;--mut:#475569}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.4;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:560px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.num{font-size:56px;font-weight:900;line-height:1}
-.badge{display:inline-block;padding:4px 10px;border-radius:10px;font-weight:900;font-size:13px;color:#0b1220}
-.lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.where{font-size:20px;font-weight:800;margin-top:4px}
-.pill{display:inline-block;padding:8px 14px;border-radius:999px;font-weight:900;font-size:15px}
-.p-libero{background:#10b98122;color:var(--ok);border:1px solid var(--ok)}
-.p-assente{background:#f59e0b22;color:var(--warn);border:1px solid var(--warn)}
-.p-occupato{background:#ef444422;color:var(--bad);border:1px solid var(--bad)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:20px;line-height:1.4;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:15px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.num{font-size:72px;font-weight:900;line-height:1}
+.name{font-size:26px;font-weight:900;margin-top:8px}
+.where{font-size:22px;font-weight:800;margin-top:6px}
+.lbl{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 button{font-family:inherit}
-button.big{width:100%;padding:18px;border-radius:16px;border:0;font-size:19px;font-weight:900;margin-top:10px;cursor:pointer}
-.b-ok{background:var(--ok);color:#03251a}.b-warn{background:var(--warn);color:#2a1700}.b-bad{background:transparent;color:var(--bad);border:2px solid var(--bad)!important}
-button.big:disabled{opacity:.45}
-.alert{background:#f59e0b22;border:2px solid var(--warn);border-radius:16px;padding:14px;font-weight:800}
-.msg{background:#38bdf822;border:2px solid var(--sky);border-radius:16px;padding:14px}
-.rules li{margin:6px 0}
-a.btn{display:block;text-align:center;padding:14px;border-radius:14px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:800;margin-top:8px}
-.muted{color:var(--mut);font-size:13px}
+button.big{width:100%;padding:26px 16px;border-radius:20px;border:0;font-size:26px;font-weight:900;cursor:pointer;line-height:1.2}
+button.big:disabled{opacity:.5;cursor:wait}
+.b-ok{background:var(--ok);color:#03251a}
+.b-bad{background:var(--bad);color:#fff}
+.b-undo{background:transparent;color:var(--tx);border:3px solid var(--line)!important}
+.msg{background:#38bdf822;border:2px solid var(--sky);border-radius:16px;padding:16px;font-size:20px}
+.alert{background:#f59e0b22;border:2px solid #f59e0b;border-radius:16px;padding:16px;font-weight:800}
+.done{text-align:center;padding:28px 10px}
+.done .big-text{font-size:32px;font-weight:900;line-height:1.2}
+a.btn{display:block;text-align:center;padding:20px;border-radius:16px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:900;font-size:22px}
+.muted{color:var(--mut);font-size:16px}
 .center{text-align:center;padding:40px 10px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-/* ---------- Accesso ai dati (oggi: locale; dopo: Firebase) ----------
-   Questa pagina NON contiene nulla di gestionale: legge solo i dati del proprio banco (identificato dal codice nel link/QR)
-   e può inviare tre segnalazioni: arrivato / ritardo / non_vengo (+ "letto" per i messaggi). */
+/* espositore.html — versione SEMPLICE v19-test
+   Stessi link (?c=...), stessi codici, stessi segnali Firebase di prima.
+   Cambia solo quello che vede l'espositore: 2 bottoni, niente ritardo, niente "ho letto".
+   Segnali usati: arrivato / non_vengo (entrambi già ammessi dalle regole Firebase). */
 const PUB_KEY = 'mercato_pub_v1', SIG_KEY = 'mercato_sig_v1', CODE_KEY = 'mercato_vendor_code', LAST_KEY = 'mercato_vendor_last';
-function loadScripts(urls) {
-    return urls.reduce((p, u) => p.then(() => new Promise((res, rej) => {
-        const el = document.createElement('script');
-        el.src = u; el.onload = res; el.onerror = () => rej(new Error('script ' + u));
-        document.head.appendChild(el);
-    })), Promise.resolve());
+const SENT_KEY = 'mercato_vendor_sent';
+function loadScripts(urls){
+  return urls.reduce((p,u)=>p.then(()=>new Promise((res,rej)=>{
+    const el=document.createElement('script'); el.src=u; el.onload=res; el.onerror=()=>rej(new Error('script '+u));
+    document.head.appendChild(el);
+  })),Promise.resolve());
 }
 const Store = {
-    mode: 'local', db: null,
-    async init() {
-        const cfg = window.FIREBASE_CONFIG;
-        if (!cfg || !cfg.projectId || !cfg.databaseURL) return;
-        try {
-            const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
-            await loadScripts([base + 'firebase-app-compat.js', base + 'firebase-database-compat.js']);
-            firebase.initializeApp(cfg);
-            this.db = firebase.database();
-            this.mode = 'firebase';
-        } catch (e) { console.warn('Firebase non disponibile', e); this.mode = 'local'; }
-    },
-    async readPub(code) {
-        if (this.mode === 'firebase') {
-            const wait = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 7000));
-            const [a, c] = await Promise.race([Promise.all([this.db.ref('pub/' + code).once('value'), this.db.ref('pub/_common').once('value')]), wait]);
-            return a.exists() ? { ...(c.val() || {}), ...a.val() } : null;
-        }
-        try { const m = JSON.parse(localStorage.getItem(PUB_KEY) || '{}'); return m[code] || null; } catch (e) { return null; }
-    },
-    async sendSignal(code, type) {
-        if (this.mode === 'firebase') {
-            const wait = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000));
-            await Promise.race([this.db.ref('sig').push({ code, type, at: firebase.database.ServerValue.TIMESTAMP }), wait]);
-            return;
-        }
-        let all = {};
-        try { all = JSON.parse(localStorage.getItem(SIG_KEY) || '{}'); } catch (e) {}
-        (all[code] = all[code] || []).push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), type, at: Date.now() });
-        if (all[code].length > 20) all[code] = all[code].slice(-20);
-        localStorage.setItem(SIG_KEY, JSON.stringify(all));
-    },
-    subscribe(cb) {
-        window.addEventListener('storage', e => { if (e.key === PUB_KEY) cb(); });
-        if (this.mode === 'firebase' && code) {
-            this.db.ref('pub/' + code).on('value', () => cb(), () => {});
-            this.db.ref('pub/_common').on('value', () => cb(), () => {});
-        }
-        setInterval(cb, this.mode === 'firebase' ? 30000 : 5000);
+  mode:'local', db:null,
+  async init(){
+    const cfg=window.FIREBASE_CONFIG;
+    if(!cfg||!cfg.projectId||!cfg.databaseURL) return;
+    try{
+      const base='https://www.gstatic.com/firebasejs/10.12.2/';
+      await loadScripts([base+'firebase-app-compat.js', base+'firebase-database-compat.js']);
+      firebase.initializeApp(cfg);
+      this.db=firebase.database(); this.mode='firebase';
+    }catch(e){ console.warn('Firebase non disponibile',e); this.mode='local'; }
+  },
+  async readPub(code){
+    if(this.mode==='firebase'){
+      const wait=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),7000));
+      const [a,c]=await Promise.race([Promise.all([this.db.ref('pub/'+code).once('value'), this.db.ref('pub/_common').once('value')]),wait]);
+      return a.exists() ? {...(c.val()||{}), ...a.val()} : null;
     }
+    try{ const m=JSON.parse(localStorage.getItem(PUB_KEY)||'{}'); return m[code]||null; }catch(e){ return null; }
+  },
+  async sendSignal(code,type){
+    if(this.mode==='firebase'){
+      const wait=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000));
+      await Promise.race([this.db.ref('sig').push({code,type,at:firebase.database.ServerValue.TIMESTAMP}),wait]);
+      return;
+    }
+    let all={}; try{ all=JSON.parse(localStorage.getItem(SIG_KEY)||'{}'); }catch(e){}
+    (all[code]=all[code]||[]).push({id:Date.now()+'-'+Math.random().toString(36).slice(2,6),type,at:Date.now()});
+    if(all[code].length>20) all[code]=all[code].slice(-20);
+    localStorage.setItem(SIG_KEY,JSON.stringify(all));
+  },
+  subscribe(cb){
+    window.addEventListener('storage',e=>{ if(e.key===PUB_KEY) cb(); });
+    if(this.mode==='firebase'&&code){
+      this.db.ref('pub/'+code).on('value',()=>cb(),()=>{});
+      this.db.ref('pub/_common').on('value',()=>cb(),()=>{});
+    }
+    setInterval(cb,this.mode==='firebase'?30000:5000);
+  }
 };
 
-const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const hhmm = t => new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-const params = new URLSearchParams(location.search);
-let code = (params.get('c') || '').trim().toLowerCase();
-if (code) { try { localStorage.setItem(CODE_KEY, code); } catch (e) {} }
-else { try { code = localStorage.getItem(CODE_KEY) || ''; } catch (e) {} }
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const params=new URLSearchParams(location.search);
+let code=(params.get('c')||'').trim().toLowerCase();
+if(code){ try{ localStorage.setItem(CODE_KEY,code); }catch(e){} }
+else{ try{ code=localStorage.getItem(CODE_KEY)||''; }catch(e){} }
 
-let snap = null, stale = false, sentNote = '';
-const app = document.getElementById('app');
+let snap=null, stale=false, sending=false;
+let lastSent=''; try{ const raw=localStorage.getItem(SENT_KEY+':'+code)||''; lastSent=raw.split('|')[0]; var lastSentDate=raw.split('|')[1]||''; }catch(e){ var lastSentDate=''; }
+const app=document.getElementById('app');
 
-async function refresh() {
-    if (!code) { draw(); return; }
-    let s = null, failed = false;
-    try { s = await Store.readPub(code); } catch (e) { failed = true; }
-    if (s) {
-        snap = s; stale = false;
-        try { localStorage.setItem(LAST_KEY + ':' + code, JSON.stringify(s)); } catch (e) {}
-    } else if (failed) {
-        // nessuna rete: mostra gli ultimi dati salvati su questo telefono
-        try { const l = JSON.parse(localStorage.getItem(LAST_KEY + ':' + code) || 'null'); if (l) { snap = l; stale = true; } } catch (e) {}
-    } else {
-        snap = null; // codice sconosciuto o cambiato
-    }
-    draw();
+async function refresh(){
+  if(!code){ draw(); return; }
+  let s=null, failed=false;
+  try{ s=await Store.readPub(code); }catch(e){ failed=true; }
+  if(s){ snap=s; stale=false; if(lastSentDate && s.date && lastSentDate!==s.date){ lastSent=''; lastSentDate=''; try{ localStorage.removeItem(SENT_KEY+':'+code); }catch(e){} } try{ localStorage.setItem(LAST_KEY+':'+code,JSON.stringify(s)); }catch(e){} }
+  else if(failed){ try{ const l=JSON.parse(localStorage.getItem(LAST_KEY+':'+code)||'null'); if(l){ snap=l; stale=true; } }catch(e){} }
+  else{ snap=null; }
+  draw();
 }
 
-async function send(type, ask) {
-    if (ask && !confirm(ask)) return;
-    try { await Store.sendSignal(code, type); } catch (e) { sentNote = '⚠ Nessuna connessione: riprova tra poco'; draw(); return; }
-    const names = { arrivato: 'Arrivo', ritardo: 'Ritardo', non_vengo: 'Assenza', letto: 'Messaggio letto' };
-    sentNote = `✔ ${names[type]} comunicato alle ${hhmm(Date.now())}`;
-    draw();
+async function send(type){
+  if(sending) return;
+  if(type==='non_vengo' && !confirm('Confermi che oggi NON vieni?\nIl tuo posto potrà essere dato ad un altro espositore.')) return;
+  sending=true; draw();
+  try{ await Store.sendSignal(code,type); }
+  catch(e){ sending=false; alert('Nessuna connessione. Riprova tra poco.'); draw(); return; }
+  lastSent=type;
+  try{ localStorage.setItem(SENT_KEY+':'+code, type+'|'+(snap&&snap.date?snap.date:'')); }catch(e){}
+  sending=false; draw();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function draw() {
-    if (!code) {
-        app.innerHTML = '<div class="card center"><div style="font-size:48px">📲</div><h2>Apri il tuo banco</h2><p class="muted">Inquadra il QR che trovi sul tuo banco oppure apri il link che ti ha mandato l’organizzatore.</p></div>';
-        return;
-    }
-    if (!snap) {
-        app.innerHTML = '<div class="card center"><div style="font-size:48px">🔎</div><h2>Banco non trovato</h2><p class="muted">Il codice non è valido, oppure è stato cambiato. Chiedi all’organizzatore un nuovo link.</p></div>';
-        return;
-    }
-    const s = snap;
-    const stMap = {
-        libero: ['p-libero', 'In attesa del tuo arrivo'],
-        assente: ['p-assente', s.note || 'Preavviso inviato'],
-        occupato: ['p-occupato', 'Presenza confermata ✓']
-    };
-    const st = stMap[s.status] || stMap.libero;
-    const bc = (s.broadcasts || [])[0];
-    const rules = String(s.rules || '').split('\n').map(x => x.trim()).filter(Boolean);
-    app.innerHTML = `
-        <div class="top"><span>Mercatino Borgo Cavour</span><span>${esc(s.date || '')}</span></div>
-        ${stale ? `<div class="muted" style="text-align:center">⚠ Nessun collegamento: dati salvati alle ${hhmm(s.at)}</div>` : ''}
-        ${bc ? `<div class="alert">📢 ${esc(bc.text)}<div class="muted" style="margin-top:4px">${esc(bc.time || '')}</div></div>` : ''}
-        <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-                <div><div class="lbl">Il tuo banco</div><div class="num">#${esc(s.group || s.num)}</div></div>
-                <span class="badge" style="background:${esc(s.secColor || '#38bdf8')}">${esc(s.sector)}</span>
-            </div>
-            ${s.operator ? `<div style="margin-top:10px;font-weight:800">${esc(s.operator)}</div>` : ''}
-            <div class="lbl" style="margin-top:14px">Dove si trova</div>
-            <div class="where">📍 ${esc(s.where)}</div>
-        </div>
-        <div class="card">
-            <div class="lbl">Stato</div>
-            <div style="margin-top:6px"><span class="pill ${st[0]}">${esc(st[1])}</span></div>
-            <div class="lbl" style="margin-top:14px">Pagamento</div>
-            <div style="font-weight:800;margin-top:4px">€${esc(s.fee)} • ${s.paid ? 'Pagato ✓' : 'Da saldare in piazza'}</div>
-        </div>
-        ${s.msg ? `<div class="msg"><div class="lbl" style="color:var(--sky)">✉ Messaggio dell’organizzatore ${s.msg.read ? '' : '• NUOVO'}</div><div style="font-weight:800;margin-top:6px">${esc(s.msg.text)}</div><div class="muted">${esc(s.msg.time || '')}</div>${s.msg.read ? '' : '<button class="big b-warn" style="padding:12px;font-size:16px" id="b-read">Ho letto</button>'}</div>` : ''}
-        <div class="card">
-            <div class="lbl">Cosa vuoi comunicare?</div>
-            <button class="big b-ok" id="b-arr" ${s.status === 'occupato' ? 'disabled' : ''}>✅ Sono arrivato</button>
-            <button class="big b-warn" id="b-late">⏰ Arrivo in ritardo</button>
-            <button class="big b-bad" id="b-no">❌ Oggi non vengo</button>
-            ${sentNote ? `<div class="muted" style="text-align:center;margin-top:10px;font-weight:800">${esc(sentNote)}</div>` : ''}
-        </div>
-        ${rules.length ? `<div class="card"><div class="lbl">Informazioni utili</div><ul class="rules" style="padding-left:20px;margin:8px 0 0">${rules.map(r => '<li>' + esc(r) + '</li>').join('')}</ul></div>` : ''}
-        ${s.organizerPhone ? `<a class="btn" href="tel:${esc(String(s.organizerPhone).replace(/[^0-9+]/g, ''))}">📞 Chiama l’organizzatore</a>` : ''}
-        <div class="muted" style="text-align:center">Aggiornato alle ${hhmm(s.at)}</div>`;
-    const b = id => document.getElementById(id);
-    if (b('b-arr')) b('b-arr').onclick = () => send('arrivato');
-    if (b('b-late')) b('b-late').onclick = () => send('ritardo');
-    if (b('b-no')) b('b-no').onclick = () => send('non_vengo', 'Confermi che oggi NON vieni? Il tuo posto potrà essere assegnato ad altri.');
-    if (b('b-read')) b('b-read').onclick = () => send('letto');
+function draw(){
+  if(!code){
+    app.innerHTML='<div class="card center"><div style="font-size:56px">📲</div><h2>Apri il tuo banco</h2><p class="muted">Apri il link che ti ha mandato l’organizzatore su WhatsApp.<br>Non devi installare niente.</p></div>';
+    return;
+  }
+  if(!snap){
+    app.innerHTML='<div class="card center"><div style="font-size:56px">🔎</div><h2>Banco non trovato</h2><p class="muted">Il link non è più valido.<br>Chiedi all’organizzatore un nuovo link, oppure chiamalo.</p></div>';
+    return;
+  }
+  const s=snap;
+  const bc=(s.broadcasts||[])[0];
+  const phone=String(s.organizerPhone||'').replace(/[^0-9+]/g,'');
+
+  /* Dopo che ha premuto: una sola conferma enorme + tasto per correggere */
+  if(lastSent){
+    const isHere = lastSent==='arrivato';
+    app.innerHTML=`
+      <div class="top"><span>Mercatino Borgo Cavour</span><span>${esc(s.date||'')}</span></div>
+      <div class="card done">
+        <div style="font-size:72px">${isHere?'✅':'❌'}</div>
+        <div class="big-text">${isHere?'Grazie, registrato.<br>Buon mercato!':'Registrato.<br>Oggi non vieni.'}</div>
+        <p class="muted" style="margin-top:14px">Banco #${esc(s.group||s.num)}${s.operator?' — '+esc(s.operator):''}<br>Hai premuto alle ${hhmm(Date.now())}</p>
+      </div>
+      <button class="big b-undo" id="b-undo">↩ Ho sbagliato, correggi</button>
+      ${phone?`<a class="btn" href="tel:${esc(phone)}">📞 Chiama l’organizzatore</a>`:''}
+      <p class="muted center">Non devi fare altro.<br>Puoi chiudere questa pagina.</p>`;
+    const u=document.getElementById('b-undo');
+    if(u) u.onclick=()=>send(isHere?'non_vengo':'arrivato');
+    return;
+  }
+
+  /* Schermata principale: nome, banco, dove, 2 bottoni */
+  app.innerHTML=`
+    <div class="top"><span>Mercatino Borgo Cavour</span><span>${esc(s.date||'')}</span></div>
+    ${stale?`<div class="muted" style="text-align:center">⚠ Nessun collegamento: dati salvati alle ${hhmm(s.at)}</div>`:''}
+    ${bc?`<div class="alert">📢 ${esc(bc.text)}<div class="muted" style="margin-top:4px">${esc(bc.time||'')}</div></div>`:''}
+    <div class="card">
+      <div class="lbl">Ciao${s.operator?', '+esc(s.operator):''}</div>
+      <div style="margin-top:6px"><span class="lbl">Il tuo banco</span><div class="num">#${esc(s.group||s.num)}</div></div>
+      ${s.where?`<div class="where">📍 ${esc(s.where)}</div>`:''}
+    </div>
+    ${s.msg&&s.msg.text?`<div class="msg"><div class="lbl" style="color:var(--sky)">✉ Messaggio dell’organizzatore</div><div style="font-weight:800;margin-top:6px">${esc(s.msg.text)}</div></div>`:''}
+    <div class="card">
+      <div class="lbl" style="margin-bottom:14px">Cosa vuoi fare?</div>
+      <button class="big b-ok" id="b-arr" ${sending?'disabled':''}>✅ SONO ARRIVATO</button>
+      <button class="big b-bad" id="b-no" style="margin-top:16px" ${sending?'disabled':''}>❌ OGGI NON VENGO</button>
+      ${sending?`<p class="muted center">Sto inviando… attendi un attimo</p>`:''}
+    </div>
+    ${phone?`<a class="btn" href="tel:${esc(phone)}">📞 Chiama l’organizzatore</a>`:''}
+    <p class="muted center">Se non premi niente, ti chiama l’organizzatore.<br>Non devi installare niente.</p>`;
+  const a=document.getElementById('b-arr'); if(a) a.onclick=()=>send('arrivato');
+  const n=document.getElementById('b-no'); if(n) n.onclick=()=>send('non_vengo');
 }
 
 draw();
-Store.init().then(() => { refresh(); Store.subscribe(refresh); });
-if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {});
+Store.init().then(()=>{ refresh(); Store.subscribe(refresh); });
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
