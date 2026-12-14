@@ -587,6 +587,9 @@
                         <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
                         <span>Negozi: OFF</span>
                     </button>
+                    <button id="btn-rapid-checkin" onclick="toggleRapidCheckin()" class="bg-slate-950 hover:bg-slate-800 active:scale-95 text-emerald-300 border border-emerald-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5" title="Check-in rapido: ogni tocco su un banco lo segna PRESENTE, senza aprire la modale">
+                        <span>⚡ Check-in rapido</span>
+                    </button>
                     <button id="btn-toggle-map-drag-mode" onclick="toggleMapDragModeWithAuth()" class="bg-slate-950 hover:bg-slate-800 active:scale-95 text-amber-300 border border-amber-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5" title="Sposta i banchi sulla mappa (richiede password admin)">
                         <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         <span id="label-map-drag-mode">Sposta Posti</span>
@@ -634,6 +637,16 @@
                     <button id="btn-map-sector-plus" onclick="adjustCurrentSectorCount(1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600/80 disabled:opacity-30 disabled:hover:bg-slate-800 text-white font-black text-base flex items-center justify-center transition active:scale-95" title="Aggiungi 1 banco">+</button>
                 </div>
             </div>
+        </div>
+
+        <!-- Banner Check-in rapido: sempre visibile quando attivo, così non ti dimentichi in che modalità sei -->
+        <div id="rapid-checkin-banner" class="hidden bg-emerald-600 border-2 border-white rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+            <span class="text-white font-black text-[13px]">⚡ CHECK-IN RAPIDO ATTIVO — tocca un banco = PRESENTE. Tocca un banco già presente per annullarlo.</span>
+            <span class="flex items-center gap-2">
+                <span id="rapid-checkin-count" class="bg-slate-950 text-emerald-300 font-black text-xs px-2.5 py-1.5 rounded-lg">Segnati: 0</span>
+                <button onclick="undoRapidCheckin()" class="bg-slate-950 text-white font-black text-xs px-2.5 py-1.5 rounded-lg border border-white/60">↩ Annulla ultimo</button>
+                <button onclick="toggleRapidCheckin()" class="bg-white text-emerald-800 font-black text-xs px-3 py-1.5 rounded-lg">FINE ✓</button>
+            </span>
         </div>
 
         <!-- Scheda Orientamento "SEI QUI" per il Banco Evidenziato -->
@@ -1920,6 +1933,7 @@
             isManagerUnlocked: false,
             pendingUnlockAction: null,
             mapDragMode: false,
+            rapidCheckin: false, // Check-in rapido: tocco = PRESENTE, senza modale
             sectorCounts: {
                 red: 80,
                 green: 8,
@@ -6234,9 +6248,9 @@ var qrcode = function() {
             saveState();
             renderAll();
             const labels = {
-                occupato: 'OCCUPATO (Rosso)',
-                assente: 'ASSENTE CON PREAVVISO (Arancio)',
-                libero: 'LIBERO (Verde)'
+                occupato: 'PRESENTE',
+                assente: 'PREAVVISO',
+                libero: 'LIBERO'
             };
             const tag = grp.isMerged ? `Banchi ${getMergedGroupLabel(grp.members)}` : `Banco #${stall.numberStr}`;
             showToast(`${tag} → ${labels[newStatus] || newStatus}`, newStatus === 'occupato' ? 'danger' : (newStatus === 'assente' ? 'amber' : 'success'));
@@ -7144,6 +7158,26 @@ var qrcode = function() {
                 return;
             }
             evt.stopPropagation();
+            /* CHECK-IN RAPIDO: 1 tocco = PRESENTE, senza modale, senza scheda. Toccare un banco
+               già PRESENTE lo rimette LIBERO (annullo immediato se sbagli dito). È la modalità
+               del mattino con la coda: tocchi i banchi in fila, senza aprire/chiudere niente. */
+            if (appState.rapidCheckin && !appState.mapDragMode) {
+                const _st = activeStallsList.find(s => s.number === stallNum);
+                if (_st) {
+                    rapidCheckinHistory.push({ num: stallNum, prev: _st.status });
+                    if (_st.status === 'occupato') {
+                        quickSetStallStatus(stallNum, 'libero');
+                        rapidCheckinCount = Math.max(0, rapidCheckinCount - 1);
+                        showToast(`↩ Banco #${_st.numberStr} rimesso LIBERO`, 'info');
+                    } else {
+                        quickSetStallStatus(stallNum, 'occupato');
+                        rapidCheckinCount++;
+                    }
+                    appState.highlightedStallNum = stallNum;
+                    updateRapidCheckinUI();
+                }
+                return;
+            }
             /* MAPPA DA CELLULARE: 1° tocco = seleziona e mostra solo la scheda in basso.
                2° tocco sullo STESSO banco = apri la modale completa.
                Prima ogni tocco apriva la modale: per confrontare 3 banchi aprivi/chiudevi 3 modali. */
@@ -7153,6 +7187,45 @@ var qrcode = function() {
             }
             appState.highlightedStallNum = stallNum;
             renderTopMap();
+        }
+
+        let rapidCheckinCount = 0;
+        let rapidCheckinHistory = [];
+        function toggleRapidCheckin() {
+            appState.rapidCheckin = !appState.rapidCheckin;
+            if (appState.rapidCheckin) {
+                if (appState.mapDragMode) disableMapDragMode();
+                rapidCheckinCount = 0;
+                rapidCheckinHistory = [];
+                showToast('⚡ Check-in rapido ATTIVO: tocca un banco = PRESENTE', 'success');
+            } else {
+                showToast('Check-in rapido spento', 'info');
+            }
+            updateRapidCheckinUI();
+        }
+        function updateRapidCheckinUI() {
+            const btn = document.getElementById('btn-rapid-checkin');
+            const banner = document.getElementById('rapid-checkin-banner');
+            const cnt = document.getElementById('rapid-checkin-count');
+            if (btn) {
+                btn.className = appState.rapidCheckin
+                    ? 'bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white font-black text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5 border-2 border-white shadow-[0_0_0_2px_#10b981]'
+                    : 'bg-slate-950 hover:bg-slate-800 active:scale-95 text-emerald-300 border border-emerald-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5';
+                btn.innerHTML = appState.rapidCheckin ? '<span>⚡ Check-in: ON</span>' : '<span>⚡ Check-in rapido</span>';
+                btn.setAttribute('aria-pressed', appState.rapidCheckin ? 'true' : 'false');
+            }
+            if (banner) banner.classList.toggle('hidden', !appState.rapidCheckin);
+            if (cnt) cnt.textContent = 'Segnati: ' + rapidCheckinCount;
+        }
+        function undoRapidCheckin() {
+            const last = rapidCheckinHistory.pop();
+            if (!last) { showToast('Niente da annullare', 'info'); return; }
+            const cur = (activeStallsList.find(s => s.number === last.num) || {}).status;
+            quickSetStallStatus(last.num, last.prev);
+            if (cur === 'occupato' && last.prev !== 'occupato') rapidCheckinCount = Math.max(0, rapidCheckinCount - 1);
+            if (cur !== 'occupato' && last.prev === 'occupato') rapidCheckinCount++;
+            appState.highlightedStallNum = last.num;
+            updateRapidCheckinUI();
         }
 
         function focusNearestFreeStall() {
