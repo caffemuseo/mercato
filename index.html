@@ -463,6 +463,9 @@
                     <!-- Avviso a Tutti -->
                     <button onclick="openWalkIns()" class="bg-violet-500 hover:bg-violet-400 active:scale-95 text-slate-950 font-black text-[11px] px-2.5 py-1.5 rounded-xl shadow-lg shadow-violet-500/20 flex items-center gap-1 transition"><span>🧾</span><span>Occasionali</span></button>
                     <button onclick="openQrScanner()" class="bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-black text-[11px] px-2.5 py-1.5 rounded-xl shadow-lg shadow-sky-500/20 flex items-center gap-1 transition"><span>📷</span><span>Scansiona QR</span></button>
+                    <button onclick="openCloseDay()" class="bg-slate-950 hover:bg-slate-800 active:scale-95 text-amber-300 border border-amber-500/60 font-black text-[11px] px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition" title="Riepilogo di chiusura: conti, da pagare, export e azzeramento per domani">
+                        <span>🌙 Chiudi giornata</span>
+                    </button>
                     <button onclick="openBroadcastModal()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-[11px] px-2.5 py-1.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                         <span>Avviso</span>
@@ -8474,6 +8477,95 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             `).join('');
         }
 
+        /* ===== CHIUSURA GIORNATA =====
+           1 schermata: conti + da pagare + export, poi azzeramento con conferma DOPPIA
+           (archivia + spunta backup + scrivi CHIUDI <data>). Niente più reset con un solo OK. */
+        let closeDayStep1Done = false;
+        function closeDayStats() {
+            rebuildActiveStalls();
+            const list = activeStallsList.filter(s => !s.isMergedSlave);
+            const presenti = list.filter(s => s.status === 'occupato');
+            const preavv = list.filter(s => s.status === 'assente');
+            const liberi = list.filter(s => s.status === 'libero');
+            const pagati = list.filter(s => s.paid);
+            const incassato = pagati.reduce((sum, s) => sum + getStallEffectiveFee(s), 0);
+            const atteso = presenti.reduce((sum, s) => sum + getStallEffectiveFee(s), 0);
+            const daPagare = presenti.filter(s => !s.paid);
+            const linkInviati = Object.keys(appState.vendorLinkSent || {}).length;
+            return { list, presenti, preavv, liberi, pagati, incassato, atteso, daPagare, linkInviati };
+        }
+        function openCloseDay() {
+            rebuildActiveStalls();
+            const st = closeDayStats();
+            closeDayStep1Done = false;
+            const dateStr = (appState.editionDate || new Date().toISOString().slice(0, 10));
+            const dateLabel = new Date(dateStr + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('close-day-date').textContent = dateLabel;
+            const card = (label, val, cls) => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-center"><div class="text-xl font-black ${cls}">${val}</div><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div></div>`;
+            document.getElementById('close-day-stats').innerHTML =
+                card('Presenti', st.presenti.length, 'text-rose-300') +
+                card('Preavvisi', st.preavv.length, 'text-amber-300') +
+                card('Liberi', st.liberi.length, 'text-emerald-300') +
+                card('Pagati', st.pagati.length, 'text-sky-300');
+            document.getElementById('close-day-money').textContent =
+                `Incassato: €${st.incassato.toFixed(2)} su €${st.atteso.toFixed(2)} attesi dai presenti • Da incassare: €${(st.atteso - st.incassato).toFixed(2)}`;
+            document.getElementById('close-day-links').textContent = `Link WhatsApp inviati a ${st.linkInviati} banchi • Totale banchi: ${st.list.length}`;
+            document.getElementById('close-day-unpaid-count').textContent = st.daPagare.length;
+            document.getElementById('close-day-unpaid').innerHTML = st.daPagare.length
+                ? st.daPagare.map(s => `<span>• <b>#${s.numberStr}</b> — ${s.operator || '—'} — €${getStallEffectiveFee(s).toFixed(2)}</span>`).join('')
+                : '<span class="text-emerald-300 font-bold">Tutto pagato ✓</span>';
+            document.getElementById('close-day-confirm-box').classList.add('hidden');
+            document.getElementById('close-day-confirm-box').classList.remove('flex');
+            document.getElementById('close-day-step1').textContent = '1) Archivia oggi e prepara azzeramento';
+            document.getElementById('close-day-step1').disabled = false;
+            document.getElementById('close-day-backup-check').checked = false;
+            document.getElementById('close-day-confirm-input').value = '';
+            document.getElementById('close-day-confirm-word').textContent = 'CHIUDI ' + dateStr.split('-').reverse().join('/');
+            closeDayCheckConfirm();
+            document.getElementById('close-day-overlay').classList.remove('hidden');
+        }
+        function closeCloseDay() { document.getElementById('close-day-overlay').classList.add('hidden'); }
+        function closeDayStep1() {
+            if (closeDayStep1Done) return;
+            archiveCurrentEdition();
+            closeDayStep1Done = true;
+            const box = document.getElementById('close-day-confirm-box');
+            box.classList.remove('hidden'); box.classList.add('flex');
+            document.getElementById('close-day-step1').textContent = '✓ Oggi archiviata — ora conferma qui sotto';
+            document.getElementById('close-day-step1').disabled = true;
+            document.getElementById('close-day-confirm-input').focus();
+            showToast('Edizione archiviata. Ora conferma con spunta + scritta per azzerare.', 'success');
+        }
+        function closeDayCheckConfirm() {
+            const dateStr = (appState.editionDate || new Date().toISOString().slice(0, 10));
+            const expected = 'CHIUDI ' + dateStr.split('-').reverse().join('/');
+            const ok = document.getElementById('close-day-backup-check').checked &&
+                document.getElementById('close-day-confirm-input').value.trim().toUpperCase() === expected;
+            const btn = document.getElementById('close-day-confirm-btn');
+            btn.disabled = !ok;
+            btn.className = ok
+                ? 'bg-rose-600 hover:bg-rose-500 text-white font-black text-xs px-3 py-2.5 rounded-xl'
+                : 'bg-slate-800 text-slate-500 font-black text-xs px-3 py-2.5 rounded-xl disabled:opacity-60';
+        }
+        function confirmCloseDayReset() {
+            if (!closeDayStep1Done) return;
+            const dateStr = (appState.editionDate || new Date().toISOString().slice(0, 10));
+            const expected = 'CHIUDI ' + dateStr.split('-').reverse().join('/');
+            if (document.getElementById('close-day-confirm-input').value.trim().toUpperCase() !== expected) return;
+            if (!document.getElementById('close-day-backup-check').checked) return;
+            /* Azzeramento: solo stato + pagamenti + link inviati. Operatori, rubrica e struttura restano. */
+            Object.values(appState.slotRecords || {}).forEach(r => { if (r) { r.status = 'libero'; r.paid = false; } });
+            appState.vendorLinkSent = {};
+            appState.signalsSince = Date.now();
+            appState.rapidCheckin = false;
+            if (typeof updateRapidCheckinUI === 'function') updateRapidCheckinUI();
+            saveState();
+            rebuildActiveStalls();
+            renderAll();
+            closeCloseDay();
+            showToast('🌙 Giornata chiusa: tutti i banchi a LIBERO, pagamenti azzerati. Domani si riparte.', 'success');
+        }
+
         function archiveCurrentEdition() {
             rebuildActiveStalls();
             const total = activeStallsList.length;
@@ -9228,6 +9320,46 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             <div class="p-4 pt-2 flex gap-2">
                 <button id="bulk-wa-next-btn" onclick="bulkWaSendNext()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm px-3 py-3 rounded-xl">Apri WhatsApp → prossimo</button>
                 <button onclick="closeBulkVendorWhatsApp()" class="bg-slate-800 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-700">Chiudi</button>
+            </div>
+        </div>
+    </div>
+    <!-- Overlay Chiusura Giornata: riepilogo + export + azzeramento con conferma doppia -->
+    <div id="close-day-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl max-h-[88dvh] flex flex-col shadow-2xl">
+            <div class="p-4 pb-2 flex items-start justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-black text-white">🌙 Chiusura giornata</h3>
+                    <p id="close-day-date" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <button onclick="closeCloseDay()" class="bg-slate-950 text-slate-300 font-bold px-2.5 py-1.5 rounded-lg border border-slate-700 shrink-0">✕</button>
+            </div>
+            <div class="flex-1 overflow-y-auto px-4 pb-2 flex flex-col gap-3">
+                <div id="close-day-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col gap-1">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Conti</span>
+                    <span id="close-day-money" class="text-sm font-bold text-white"></span>
+                    <span id="close-day-links" class="text-xs text-slate-400"></span>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">Da pagare (<span id="close-day-unpaid-count">0</span>)</span>
+                    <div id="close-day-unpaid" class="text-xs text-slate-300 mt-1 flex flex-col gap-1"></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportEditionCSV()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-3 py-2.5 rounded-xl">📊 Scarica foglio giornata (CSV)</button>
+                    <button onclick="exportAppBackup()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-black text-xs px-3 py-2.5 rounded-xl">💾 Scarica backup</button>
+                </div>
+                <!-- Zona pericolosa: azzeramento con conferma DOPPIA -->
+                <div class="border-2 border-rose-500/60 rounded-xl p-3 bg-rose-950/30 flex flex-col gap-2">
+                    <span class="text-xs font-black text-rose-300">⚠ Azzera banchi per domani</span>
+                    <p class="text-[11px] text-slate-300 leading-snug">Mette tutti i banchi a LIBERO e azzera i pagamenti. Operatori assegnati e rubrica restano. Prima archivia l'edizione di oggi nello storico.</p>
+                    <button id="close-day-step1" onclick="closeDayStep1()" class="bg-rose-600 hover:bg-rose-500 text-white font-black text-xs px-3 py-2.5 rounded-xl">1) Archivia oggi e prepara azzeramento</button>
+                    <div id="close-day-confirm-box" class="hidden flex-col gap-2">
+                        <label class="flex items-start gap-2 text-[11px] text-slate-200 cursor-pointer"><input id="close-day-backup-check" type="checkbox" class="w-4 h-4 accent-emerald-500 mt-0.5 shrink-0"> Ho scaricato foglio CSV e backup di oggi (o non mi servono).</label>
+                        <label class="text-[11px] text-slate-200">Per confermare, scrivi esattamente: <b id="close-day-confirm-word" class="text-amber-300"></b></label>
+                        <input id="close-day-confirm-input" type="text" placeholder="Scrivi qui…" oninput="closeDayCheckConfirm()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-black text-white outline-none focus:border-rose-400">
+                        <button id="close-day-confirm-btn" onclick="confirmCloseDayReset()" disabled class="bg-slate-800 text-slate-500 font-black text-xs px-3 py-2.5 rounded-xl disabled:opacity-60">2) Sì, azzera tutto per domani</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
