@@ -607,12 +607,13 @@
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap min-w-0 w-full">
                     <span class="text-[10px] font-bold uppercase text-slate-500 shrink-0">Filtro:</span>
-                    <button id="map-st-filter-all" onclick="setMapStatusFilter('all')" class="px-2 py-1 rounded-lg text-[10px] font-black bg-sky-500 text-slate-950 shrink-0">Tutti</button>
-                    <button id="map-st-filter-libero" onclick="setMapStatusFilter('libero')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-950 text-emerald-300 border border-emerald-500/30 shrink-0">○ Liberi</button>
-                    <button id="map-st-filter-assente" onclick="setMapStatusFilter('assente')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-950 text-amber-300 border border-amber-500/30 shrink-0">⏳ Preavv.</button>
-                    <button id="map-st-filter-occupato" onclick="setMapStatusFilter('occupato')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-950 text-rose-300 border border-rose-500/30 shrink-0">✓ Occupati</button>
-                    <button id="map-st-filter-unpaid" onclick="setMapStatusFilter('unpaid')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-950 text-amber-200 border border-amber-400/30 shrink-0">€ Da Pagare</button>
+                    <button id="map-st-filter-all" onclick="setMapStatusFilter('all')" class="px-3 py-2.5 rounded-xl text-xs font-black bg-sky-500 text-slate-950 shrink-0 min-h-[44px]">Tutti</button>
+                    <button id="map-st-filter-libero" onclick="setMapStatusFilter('libero')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950 text-emerald-300 border border-emerald-500/30 shrink-0 min-h-[44px]">○ Liberi</button>
+                    <button id="map-st-filter-assente" onclick="setMapStatusFilter('assente')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950 text-amber-300 border border-amber-500/30 shrink-0 min-h-[44px]">⏳ Preavv.</button>
+                    <button id="map-st-filter-occupato" onclick="setMapStatusFilter('occupato')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950 text-rose-300 border border-rose-500/30 shrink-0 min-h-[44px]">✓ Occupati</button>
+                    <button id="map-st-filter-unpaid" onclick="setMapStatusFilter('unpaid')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-950 text-amber-200 border border-amber-400/30 shrink-0 min-h-[44px]">€ Da Pagare</button>
                 </div>
+                <div id="map-filter-banner" class="hidden text-[12px] font-black px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-200"></div>
             </div>
         </div>
 
@@ -666,6 +667,7 @@
                 <button id="map-pin-btn-paid" onclick="quickToggleHighlightedStallPaid()" class="bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/50 font-black text-[11px] px-2.5 py-2 rounded-xl transition">
                     €25
                 </button>
+                <button id="map-pin-btn-nearest-free" onclick="focusNearestFreeStall()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[12px] px-3 py-3 rounded-xl border-2 border-white shadow-lg transition min-h-[48px]">📍 Libero vicino</button>
                 <button id="map-pin-open-detail-btn" onclick="openHighlightedStallModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs px-3 py-2 rounded-xl border border-slate-700 transition">
                     Scheda
                 </button>
@@ -710,9 +712,9 @@
 
             <!-- Controlli Zoom +/-/Reset in Basso a Destra -->
             <div class="absolute bottom-3 right-3 z-20 flex flex-col gap-1.5 bg-slate-900/95 backdrop-blur-md border border-slate-700 p-1.5 rounded-2xl shadow-xl">
-                <button onclick="zoomTopMap(1.35)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg flex items-center justify-center transition" title="Ingrandisci">+</button>
-                <button onclick="zoomTopMap(0.74)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg flex items-center justify-center transition" title="Rimpicciolisci">−</button>
-                <button onclick="resetTopMapView()" class="w-9 h-9 rounded-xl bg-slate-950 hover:bg-slate-800 text-sky-400 font-extrabold text-[10px] flex items-center justify-center border border-slate-800 transition" title="Vista completa">100%</button>
+                <button onclick="zoomTopMap(1.35)" class="w-12 h-12 rounded-2xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-black text-2xl flex items-center justify-center transition shadow-lg border-2 border-white/80" title="Ingrandisci mappa" aria-label="Ingrandisci mappa">+</button>
+                <button onclick="zoomTopMap(0.74)" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-black text-2xl flex items-center justify-center transition shadow-lg border border-slate-600" title="Rimpicciolisci mappa" aria-label="Rimpicciolisci mappa">−</button>
+                <button onclick="resetTopMapView()" class="w-12 h-12 rounded-2xl bg-slate-950 hover:bg-slate-800 active:scale-95 text-sky-300 font-black text-[11px] flex items-center justify-center border-2 border-sky-400/60 transition shadow-lg" title="Torna a tutta la mappa" aria-label="Tutta la mappa">TUTTA</button>
             </div>
 
             <!-- SVG Topografico Treviso Centro Storico -->
@@ -6436,13 +6438,24 @@ var qrcode = function() {
             enableMapDragMode();
         }
 
+        let mapDragAutoOffTimer = null;
         function enableMapDragMode() {
             appState.mapDragMode = true;
             renderTopMap();
-            showToast('✋ Modalità spostamento attiva: trascina qualsiasi banco sulla mappa', 'amber');
+            showToast('✋ SPOSTAMENTO ATTIVO: trascina un banco. Si spegne da solo dopo 60 secondi, o premi Fine.', 'amber');
+            /* Sicurezza fiera: se ti dimentichi la modalità attiva, un trascinamento involontario
+               non deve spostare un banco 10 minuti dopo. Dopo 60s si spegne da sola. */
+            if (mapDragAutoOffTimer) clearTimeout(mapDragAutoOffTimer);
+            mapDragAutoOffTimer = setTimeout(() => {
+                if (appState.mapDragMode) {
+                    disableMapDragMode();
+                    showToast('🔒 Spostamento spento automaticamente (60 secondi)', 'info');
+                }
+            }, 60000);
         }
 
         function disableMapDragMode() {
+            if (mapDragAutoOffTimer) { clearTimeout(mapDragAutoOffTimer); mapDragAutoOffTimer = null; }
             appState.mapDragMode = false;
             mapCamera.draggingStallKey = null;
             mapCamera.draggingStallNum = null;
@@ -7070,7 +7083,7 @@ var qrcode = function() {
                 secBadge.className = `text-[10px] font-black uppercase px-2 py-0.5 rounded ${target.pillClass}`;
 
                 const statusBadge = document.getElementById('map-pin-status-badge');
-                /* Dicitura UNICA ovunque: PRESENTE / PREAVVISO / LIBERO. */
+                /* Dicitura UNICA: PRESENTE / PREAVVISO / LIBERO. */
                 if (target.status === 'occupato') {
                     statusBadge.textContent = '✓ ATTIVO: PRESENTE';
                     statusBadge.className = 'text-[11px] font-black uppercase px-2.5 py-1 rounded bg-rose-600 text-white border-2 border-white shadow-[0_0_0_3px_#e11d48] status-hatch-occupied';
@@ -7081,11 +7094,7 @@ var qrcode = function() {
                     statusBadge.textContent = '✓ ATTIVO: LIBERO';
                     statusBadge.className = 'text-[11px] font-black uppercase px-2.5 py-1 rounded bg-emerald-500 text-white border-2 border-white shadow-[0_0_0_3px_#10b981]';
                 }
-
-                /* Bottoni Presente / Preavv. / Libero: attivo INCONFONDIBILE.
-                   Attivo = pieno + bordo bianco spesso + ombra + scritta ATTIVO:
-                   inattivi = spenti, sbiaditi, tratteggiati. Mai solo il colore.
-                   Pagato resta separato: non e uno stato. */
+                /* Bottoni scheda: attivo pieno + bordo bianco + ATTIVO:, inattivi spenti. */
                 (function () {
                     const pinBtns = {
                         occupato: document.getElementById('map-pin-btn-occ'),
@@ -7093,11 +7102,11 @@ var qrcode = function() {
                         libero: document.getElementById('map-pin-btn-free'),
                     };
                     const pinActive = {
-                        occupato: 'bg-rose-600 text-white border-[3px] border-white font-black text-[11px] px-3 py-2.5 rounded-xl shadow-[0_0_0_2px_#e11d48,0_6px_18px_rgba(225,29,72,.6)]',
-                        assente: 'bg-amber-500 text-slate-950 border-[3px] border-white font-black text-[11px] px-3 py-2.5 rounded-xl shadow-[0_0_0_2px_#f59e0b,0_6px_18px_rgba(245,158,11,.6)]',
-                        libero: 'bg-emerald-500 text-white border-[3px] border-white font-black text-[11px] px-3 py-2.5 rounded-xl shadow-[0_0_0_2px_#10b981,0_6px_18px_rgba(16,185,129,.6)]',
+                        occupato: 'bg-rose-600 text-white border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#e11d48,0_6px_18px_rgba(225,29,72,.6)] min-h-[48px]',
+                        assente: 'bg-amber-500 text-slate-950 border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#f59e0b,0_6px_18px_rgba(245,158,11,.6)] min-h-[48px]',
+                        libero: 'bg-emerald-500 text-white border-[3px] border-white font-black text-[12px] px-3 py-3 rounded-xl shadow-[0_0_0_2px_#10b981,0_6px_18px_rgba(16,185,129,.6)] min-h-[48px]',
                     };
-                    const pinIdle = 'bg-slate-900 text-slate-500 border border-dashed border-slate-700 font-bold text-[11px] px-2.5 py-2 rounded-xl opacity-40';
+                    const pinIdle = 'bg-slate-900 text-slate-500 border border-dashed border-slate-700 font-bold text-[12px] px-3 py-3 rounded-xl opacity-40 min-h-[48px]';
                     const pinLabel = { occupato: 'PRESENTE', assente: 'PREAVV.', libero: 'LIBERO' };
                     Object.entries(pinBtns).forEach(([key, btn]) => {
                         if (!btn) return;
@@ -7149,11 +7158,35 @@ var qrcode = function() {
                 return;
             }
             evt.stopPropagation();
+            /* MAPPA DA CELLULARE: 1° tocco = seleziona e mostra solo la scheda in basso.
+               2° tocco sullo STESSO banco = apri la modale completa.
+               Prima ogni tocco apriva la modale: per confrontare 3 banchi aprivi/chiudevi 3 modali. */
+            if (!appState.mapDragMode && appState.highlightedStallNum === stallNum) {
+                openStallModal(stallNum);
+                return;
+            }
             appState.highlightedStallNum = stallNum;
             renderTopMap();
-            if (!appState.mapDragMode) {
-                openStallModal(stallNum);
-            }
+        }
+
+        function focusNearestFreeStall() {
+            /* Trova il banco LIBERO più vicino a quello evidenziato (distanza su mappa),
+               lo seleziona e ci centra la vista. Se non c'è nessun libero, lo dice. */
+            const current = activeStallsList.find(s => s.number === appState.highlightedStallNum);
+            if (!current) { showToast('Seleziona prima un banco sulla mappa', 'info'); return; }
+            let best = null, bestD = Infinity;
+            activeStallsList.forEach(s => {
+                if (s.status !== 'libero' || s.number === current.number) return;
+                const dx = (s.mapX || 0) - (current.mapX || 0);
+                const dy = (s.mapY || 0) - (current.mapY || 0);
+                const d = dx * dx + dy * dy;
+                if (d < bestD) { bestD = d; best = s; }
+            });
+            if (!best) { showToast('Nessun banco libero vicino', 'info'); return; }
+            appState.highlightedStallNum = best.number;
+            renderTopMap();
+            focusMapOnStall(best.number);
+            showToast(`📍 Libero più vicino: Banco #${best.numberStr}`, 'success');
         }
 
         function openHighlightedStallModal() {
@@ -7539,6 +7572,14 @@ var qrcode = function() {
             window.addEventListener('pointerup', rilasciaDito);
             window.addEventListener('pointercancel', rilasciaDito);
 
+            /* Doppio tocco = zoom su quel punto (gesto che tutti si aspettano da telefono).
+               Se sei già molto zoomato, il doppio tocco torna alla vista intera. */
+            svg.addEventListener('dblclick', (e) => {
+                e.preventDefault();
+                if (mapCamera.zoom > 3) { resetTopMapView(); return; }
+                const pt = clientToOuterPoint(e.clientX, e.clientY);
+                zoomTopMapAt(mapCamera.zoom * 1.7, pt.x, pt.y);
+            });
             svg.addEventListener('wheel', (e) => {
                 e.preventDefault();
                 zoomTopMap(e.deltaY < 0 ? 1.18 : 0.85);
@@ -7766,9 +7807,7 @@ var qrcode = function() {
         }
 
         function updateModalStatusButtons(status) {
-            /* Stessa regola della scheda mappa: attivo pieno + bordo bianco + ATTIVO:,
-               inattivi spenti. La scritta cambia nel 2o <span> (il 1o e l'icona: o / orologio / spunta). */
-            const base = 'py-3 px-1.5 rounded-2xl border-2 font-black text-[11px] flex items-center justify-center gap-1 transition';
+            const base = 'py-3 px-1.5 rounded-2xl border-2 font-black text-[11px] flex items-center justify-center gap-1 transition min-h-[48px]';
             const conf = {
                 libero: { btn: document.getElementById('btn-set-free'), label: 'LIBERO', active: 'bg-emerald-500 text-white border-white shadow-[0_0_0_2px_#10b981,0_6px_16px_rgba(16,185,129,.55)]' },
                 assente: { btn: document.getElementById('btn-set-absent'), label: 'PREAVV.', active: 'bg-amber-500 text-slate-950 border-white shadow-[0_0_0_2px_#f59e0b,0_6px_16px_rgba(245,158,11,.55)]' },
@@ -7783,11 +7822,6 @@ var qrcode = function() {
                 const labelSpan = c.btn.querySelector('span:last-child');
                 if (labelSpan) labelSpan.textContent = isActive ? 'ATTIVO: ' + c.label : c.label;
             });
-        }
-
-            btnOcc.className = status === 'occupato'
-                ? 'py-2.5 px-1.5 rounded-2xl border-2 border-rose-500 bg-rose-500/25 text-rose-300 font-black text-[11px] flex items-center justify-center gap-1 shadow-lg'
-                : 'py-2.5 px-1.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-slate-400 hover:border-rose-500/50 font-bold text-[11px] flex items-center justify-center gap-1 transition';
         }
 
         function updateModalPaidButtons(isPaid) {
@@ -8758,25 +8792,44 @@ var qrcode = function() {
          * FUNZIONI INTEGRATE TRASVERSALI (MAPPA, MODALE, WHATSAPP, SPUNTISTI, ESPOSITORE)
          */
         function setMapStatusFilter(val) {
+            /* Stessa regola di scheda e modale: attivo pieno + bordo bianco + ATTIVO:,
+               inattivi spenti. E banner sempre visibile: non devi ricordarti che filtro hai messo. */
             appState.mapStatusFilter = val;
             const statuses = ['all', 'libero', 'assente', 'occupato', 'unpaid'];
+            const meta = {
+                all:      { label: 'TUTTI',     cls: 'bg-slate-100 text-slate-950 border-white shadow-[0_0_0_2px_#e2e8f0]' },
+                libero:   { label: 'LIBERI',    cls: 'bg-emerald-500 text-white border-white shadow-[0_0_0_2px_#10b981]' },
+                assente:  { label: 'PREAVV.',   cls: 'bg-amber-500 text-slate-950 border-white shadow-[0_0_0_2px_#f59e0b]' },
+                occupato: { label: 'PRESENTI',  cls: 'bg-rose-600 text-white border-white shadow-[0_0_0_2px_#e11d48]' },
+                unpaid:   { label: 'DA PAGARE', cls: 'bg-amber-400 text-slate-950 border-white shadow-[0_0_0_2px_#fbbf24]' },
+            };
+            const counts = {
+                all: activeStallsList.length,
+                libero: activeStallsList.filter(s => s.status === 'libero').length,
+                assente: activeStallsList.filter(s => s.status === 'assente').length,
+                occupato: activeStallsList.filter(s => s.status === 'occupato').length,
+                unpaid: activeStallsList.filter(s => !s.paid).length,
+            };
             statuses.forEach(st => {
                 const btn = document.getElementById(`map-st-filter-${st}`);
                 if (!btn) return;
                 const active = st === val;
-                if (active) {
-                    btn.className = 'px-2 py-1 rounded-lg text-[10px] font-black bg-sky-500 text-slate-950 shrink-0 shadow';
-                } else {
-                    const colors = {
-                        all: 'text-slate-300 border-slate-700',
-                        libero: 'text-emerald-300 border-emerald-500/30',
-                        assente: 'text-amber-300 border-amber-500/30',
-                        occupato: 'text-rose-300 border-rose-500/30',
-                        unpaid: 'text-amber-200 border-amber-400/30'
-                    };
-                    btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-950 ${colors[st]} border shrink-0`;
-                }
+                btn.className = 'px-3 py-2.5 rounded-xl text-xs shrink-0 min-h-[44px] transition ' + (active
+                    ? 'font-black border-2 ' + meta[st].cls
+                    : 'font-bold bg-slate-950 text-slate-500 border border-dashed border-slate-700 opacity-50');
+                btn.textContent = active ? '✓ ATTIVO: ' + meta[st].label : meta[st].label;
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
+            /* Banner: dice sempre che filtro è attivo e quanti banchi mostra. */
+            const banner = document.getElementById('map-filter-banner');
+            if (banner) {
+                if (val === 'all') {
+                    banner.classList.add('hidden');
+                } else {
+                    banner.classList.remove('hidden');
+                    banner.textContent = `👁 Stai vedendo: SOLO ${meta[val].label} (${counts[val]}) — premi Tutti per vedere tutto`;
+                }
+            }
             renderTopMap();
         }
 
