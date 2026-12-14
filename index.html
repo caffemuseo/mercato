@@ -597,6 +597,9 @@
                     <button id="btn-rapid-checkin" onclick="toggleRapidCheckin()" class="bg-slate-950 hover:bg-slate-800 active:scale-95 text-emerald-300 border border-emerald-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5" title="Check-in rapido: ogni tocco su un banco lo segna PRESENTE, senza aprire la modale">
                         <span>⚡ Check-in rapido</span>
                     </button>
+                    <button onclick="openBulkVendorWhatsApp()" class="bg-emerald-600/25 hover:bg-emerald-600/40 active:scale-95 text-emerald-200 border border-emerald-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5" title="Manda il link a tutti gli espositori con banco assegnato, uno alla volta, con testo già pronto">
+                        <span>📲 Link sera prima</span>
+                    </button>
                     <button id="btn-toggle-map-drag-mode" onclick="toggleMapDragModeWithAuth()" class="bg-slate-950 hover:bg-slate-800 active:scale-95 text-amber-300 border border-amber-500/50 font-extrabold text-xs px-3 py-2 rounded-xl transition flex items-center justify-center min-w-0 gap-1.5" title="Sposta i banchi sulla mappa (richiede password admin)">
                         <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         <span id="label-map-drag-mode">Sposta Posti</span>
@@ -1196,10 +1199,14 @@
                         <span>Copia Link</span>
                     </button>
 
-                    <button onclick="openVendorWhatsAppDirect()" class="bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs p-2.5 rounded-2xl flex items-center justify-center gap-1.5 transition">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp</span>
+                    <button onclick="openVendorWhatsAppDirect('oggi')" class="bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs p-2.5 rounded-2xl flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp oggi</span>
+                    </button>
+                    <button onclick="openVendorWhatsAppDirect('sera')" class="bg-emerald-600 hover:bg-emerald-500 border border-white/70 text-white font-black text-xs p-2.5 rounded-2xl flex items-center justify-center gap-1.5 transition col-span-1 sm:col-span-3">
+                        <span>🌙 WhatsApp sera prima — testo per domani già pronto</span>
                     </button>
                 </div>
+                <p id="vendor-link-sent-label" class="hidden text-[11px] font-bold text-emerald-300 mt-2"></p>
 
                 <!-- Invio Messaggio con Notifica Diretta -->
                 <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
@@ -1941,6 +1948,7 @@
             pendingUnlockAction: null,
             mapDragMode: false,
             rapidCheckin: false, // Check-in rapido: tocco = PRESENTE, senza modale
+            vendorLinkSent: {}, // slotKey -> timestamp ultimo invio link WhatsApp
             sectorCounts: {
                 red: 80,
                 green: 8,
@@ -7746,6 +7754,19 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             document.getElementById('modal-stall-side').textContent = `${stall.sideLabel} • Posteggio n° ${stall.number}`;
             document.getElementById('modal-operator-input').value = stall.operator;
             document.getElementById('modal-msg-input').value = '';
+            /* Riga "link già inviato": così non rimandi 2 volte lo stesso link allo stesso espositore. */
+            (function () {
+                const sentLbl = document.getElementById('vendor-link-sent-label');
+                if (!sentLbl) return;
+                const sentAt = (appState.vendorLinkSent || {})[stall.slotKey];
+                if (sentAt) {
+                    const d = new Date(sentAt);
+                    sentLbl.textContent = '✓ Link già inviato su WhatsApp il ' + d.toLocaleDateString('it-IT') + ' alle ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+                    sentLbl.classList.remove('hidden');
+                } else {
+                    sentLbl.classList.add('hidden');
+                }
+            })();
 
             // Popola suggerimenti dal Database Clienti
             const datalist = document.getElementById('clients-datalist');
@@ -9038,7 +9059,16 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             }
         }
 
-        function openVendorWhatsAppDirect() {
+        function vendorWhatsAppText(stall, link, variant) {
+            const name = stall.operator || 'Ciao';
+            const domani = new Date(Date.now() + 86400000);
+            const domaniStr = domani.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+            if (variant === 'sera') {
+                return `Ciao ${name}, domani ${domaniStr} al Mercatino di Borgo Cavour a Treviso hai il banco #${stall.numberStr} (${stall.sectorTitle}).\n${stall.landmarkDesc ? 'Dove sei: ' + stall.landmarkDesc + '.\n' : ''}Questo è il tuo link personale, tienilo salvato: ${link}\nDomani mattina, quando arrivi, apri il link e premi SONO ARRIVATO. Se non vieni, premi OGGI NON VENGO così libero il posto.\nScarico merci fino alle 08:30. A domani!`;
+            }
+            return `Ciao ${name}, questo è il link personale del tuo banco #${stall.numberStr} (${stall.sectorTitle}) al Mercatino di Borgo Cavour a Treviso: ${link}\nDa lì vedi dove sei e puoi premere SONO ARRIVATO oppure OGGI NON VENGO. Non condividerlo con altri.`;
+        }
+        function openVendorWhatsAppDirect(variant) {
             const stall = activeStallsList.find(s => s.number === appState.selectedStallNum);
             if (!stall) return;
             const link = vendorLinkFor(stall);
@@ -9047,14 +9077,69 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             );
             const rawPhone = matchedClient && matchedClient.phone ? matchedClient.phone.replace(/[^0-9]/g, '') : '';
             const intlPhone = rawPhone ? (rawPhone.startsWith('39') ? rawPhone : '39' + rawPhone) : '';
-            const msgText = encodeURIComponent(
-                `Ciao ${stall.operator}, questo è il link personale del tuo banco #${stall.numberStr} (${stall.sectorTitle}) al Mercatino di Borgo Cavour a Treviso: ${link}\nDa lì vedi dove sei e puoi segnalare arrivo o ritardo. Non condividerlo.`
-            );
+            const msgText = encodeURIComponent(vendorWhatsAppText(stall, link, variant === 'sera' ? 'sera' : 'oggi'));
             const waUrl = intlPhone
                 ? `https://wa.me/${intlPhone}?text=${msgText}`
                 : `https://wa.me/?text=${msgText}`;
             window.open(waUrl, '_blank', 'noopener');
+            if (!appState.vendorLinkSent) appState.vendorLinkSent = {};
+            const grp = getMergedGroupStalls(stall);
+            grp.members.forEach(m => { appState.vendorLinkSent[m.slotKey] = Date.now(); });
+            saveState();
+            showToast(`📲 WhatsApp ${variant === 'sera' ? 'sera prima' : 'oggi'} aperto per Banco #${stall.numberStr}${intlPhone ? '' : ' — telefono non in rubrica: scegli tu il contatto'}`, 'success');
         }
+        let bulkWaQueue = [];
+        let bulkWaIndex = 0;
+        function openBulkVendorWhatsApp() {
+            rebuildActiveStalls();
+            const rows = activeStallsList.filter(st => st.operator && st.operator !== 'Posto Disponibile' && st.operator !== 'Spuntista Giornaliero');
+            if (!rows.length) { showToast('Nessun banco con espositore assegnato', 'info'); return; }
+            bulkWaQueue = rows.map(st => {
+                const c = (appState.clientsDatabase || []).find(x => x.name.toLowerCase() === st.operator.toLowerCase());
+                return { num: st.number, slotKey: st.slotKey, operator: st.operator, sectorTitle: st.sectorTitle, phone: c ? (c.phone || '') : '', hasPhone: !!(c && c.phone), sent: !!(appState.vendorLinkSent || {})[st.slotKey] };
+            });
+            bulkWaIndex = 0;
+            const list = document.getElementById('bulk-wa-list');
+            list.innerHTML = bulkWaQueue.map((r, i) => `
+                <label class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+                    <input type="checkbox" data-bulk-wa="${i}" ${r.sent ? '' : 'checked'} class="w-4 h-4 accent-emerald-500 shrink-0">
+                    <span class="font-mono font-black text-amber-400 text-sm w-10 shrink-0">#${String(r.num).padStart(2, '0')}</span>
+                    <span class="flex-1 min-w-0 truncate text-sm font-bold text-white">${r.operator}</span>
+                    <span class="text-[11px] text-slate-400 truncate hidden sm:inline">${r.sectorTitle}</span>
+                    <span class="text-[11px] font-bold shrink-0 ${r.hasPhone ? 'text-emerald-300' : 'text-amber-300'}">${r.hasPhone ? '📱 ' + r.phone : '⚠ senza telefono'}</span>
+                    <span data-bulk-wa-sent="${i}" class="text-[11px] font-black text-emerald-300 shrink-0">${r.sent ? '✓ già inviato' : ''}</span>
+                </label>`).join('');
+            updateBulkWaProgress();
+            document.getElementById('bulk-wa-overlay').classList.remove('hidden');
+        }
+        function updateBulkWaProgress() {
+            const checked = document.querySelectorAll('input[data-bulk-wa]:checked').length;
+            document.getElementById('bulk-wa-progress').textContent = `Selezionati: ${checked} — aperti: ${bulkWaIndex} di ${bulkWaQueue.length}`;
+            document.getElementById('bulk-wa-next-btn').textContent = bulkWaIndex >= bulkWaQueue.length ? 'Fatto ✓' : `Apri WhatsApp → prossimo (${bulkWaIndex + 1})`;
+        }
+        function bulkWaSendNext() {
+            const checkedIdx = [...document.querySelectorAll('input[data-bulk-wa]:checked')].map(el => Number(el.dataset.bulkWa));
+            const remaining = checkedIdx.filter(i => i >= bulkWaIndex);
+            if (!remaining.length) { showToast('Finiti: tutti i selezionati sono stati aperti', 'success'); return; }
+            const i = remaining[0];
+            const r = bulkWaQueue[i];
+            const stall = activeStallsList.find(s => s.number === r.num);
+            if (!stall) { bulkWaIndex = i + 1; bulkWaSendNext(); return; }
+            const link = vendorLinkFor(stall);
+            const rawPhone = (r.phone || '').replace(/[^0-9]/g, '');
+            const intlPhone = rawPhone ? (rawPhone.startsWith('39') ? rawPhone : '39' + rawPhone) : '';
+            const msgText = encodeURIComponent(vendorWhatsAppText(stall, link, 'sera'));
+            window.open(intlPhone ? `https://wa.me/${intlPhone}?text=${msgText}` : `https://wa.me/?text=${msgText}`, '_blank', 'noopener');
+            if (!appState.vendorLinkSent) appState.vendorLinkSent = {};
+            appState.vendorLinkSent[r.slotKey] = Date.now();
+            saveState();
+            const sentEl = document.querySelector(`[data-bulk-wa-sent="${i}"]`);
+            if (sentEl) sentEl.textContent = '✓ inviato ora';
+            bulkWaIndex = i + 1;
+            updateBulkWaProgress();
+            showToast(`📲 Aperto WhatsApp per ${r.operator} (Banco #${stall.numberStr}) — premi di nuovo per il prossimo`, 'success');
+        }
+        function closeBulkVendorWhatsApp() { document.getElementById('bulk-wa-overlay').classList.add('hidden'); }
 
         function toggleVendorPreavviso() {
             const stall = activeStallsList.find(s => s.number === appState.simulatedVendorNum);
@@ -9128,5 +9213,23 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
             renderAll();
         });
     </script>
+    <!-- Overlay Invio Link a Tutti (sera prima) -->
+    <div id="bulk-wa-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl max-h-[86dvh] flex flex-col shadow-2xl">
+            <div class="p-4 pb-2 flex items-start justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-black text-white">📲 Link sera prima — a tutti</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Testo per domani già pronto. Si apre una chat alla volta: invii, torni qui, premi di nuovo per il prossimo.</p>
+                    <p id="bulk-wa-progress" class="text-xs font-black text-emerald-300 mt-1"></p>
+                </div>
+                <button onclick="closeBulkVendorWhatsApp()" class="bg-slate-950 text-slate-300 font-bold px-2.5 py-1.5 rounded-lg border border-slate-700 shrink-0">✕</button>
+            </div>
+            <div id="bulk-wa-list" class="flex-1 overflow-y-auto px-4 pb-2 flex flex-col gap-1.5"></div>
+            <div class="p-4 pt-2 flex gap-2">
+                <button id="bulk-wa-next-btn" onclick="bulkWaSendNext()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm px-3 py-3 rounded-xl">Apri WhatsApp → prossimo</button>
+                <button onclick="closeBulkVendorWhatsApp()" class="bg-slate-800 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-700">Chiudi</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
