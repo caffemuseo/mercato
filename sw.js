@@ -1,13 +1,14 @@
-/* sw.js — Mercatino Borgo Cavour — v19 (riscritto) */
+/* sw.js — Mercatino Borgo Cavour — v20 (riscritto) */
 /* Regola d'oro: in cache SOLO la shell statica. Mai Firebase, mai gstatic, mai API. */
 /* Il vecchio SW corrotto viene sostituito: basta sovrascrivere questo file e ricaricare. */
 
-const CACHE = 'mercatino-v19';
+const CACHE = 'mercatino-v20';
 
 const APP_SHELL = [
   './',
   './index.html',
   './espositore.html',
+  './trova-banco.html',
   './firebase-config.js',
   './manifest-org.json',
   './manifest-esp.json',

@@ -126,11 +126,11 @@ async function send(type){
 
 function draw(){
   if(!code){
-    app.innerHTML='<div class="card center"><div style="font-size:56px">📲</div><h2>Apri il tuo banco</h2><p class="muted">Apri il link che ti ha mandato l’organizzatore su WhatsApp.<br>Non devi installare niente.</p></div>';
+    app.innerHTML='<div class="card center"><div style="font-size:56px">📲</div><h2>Apri il tuo banco</h2><p class="muted">Apri il link che ti ha mandato l’organizzatore su WhatsApp.<br>Non devi installare niente.</p><a href="trova-banco.html" style="display:block;margin-top:16px;background:#10b981;color:#04120c;font-weight:900;font-size:19px;padding:16px;border-radius:14px;text-decoration:none">🔎 Non hai il link? Cerca il tuo banco per nome</a></div>';
     return;
   }
   if(!snap){
-    app.innerHTML='<div class="card center"><div style="font-size:56px">🔎</div><h2>Banco non trovato</h2><p class="muted">Il link non è più valido.<br>Chiedi all’organizzatore un nuovo link, oppure chiamalo.</p></div>';
+    app.innerHTML='<div class="card center"><div style="font-size:56px">🔎</div><h2>Banco non trovato</h2><p class="muted">Il link non è più valido.<br>Chiedi all’organizzatore un nuovo link, oppure chiamalo.</p><a href="trova-banco.html" style="display:block;margin-top:16px;background:#10b981;color:#04120c;font-weight:900;font-size:19px;padding:16px;border-radius:14px;text-decoration:none">🔎 Cerca il tuo banco per nome</a></div>';
     return;
   }
   const s=snap;
