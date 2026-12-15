@@ -367,7 +367,7 @@
 <body class="min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
     <!-- LUCCHETTO PAGINA MERCATO: tutta la pagina organizzatore è bloccata finché non si entra.
          Chi trova l'indirizzo vede SOLO questo lucchetto, non banchi, pagamenti o nomi.
-         Si entra con la password di Gestione App (quella che già usi, iniziale 1234),
+         Si entra con il PIN di 4 cifre (o la password di Gestione App se il PIN non è impostato),
          oppure con l'account email Firebase. Resta sbloccata solo in questa scheda,
          salvo "Ricorda questo telefono" (solo sul TUO telefono, mai su telefoni altrui). -->
     <div id="page-lock-overlay" class="fixed inset-0 z-[100] bg-slate-950 flex items-center justify-center p-4">
@@ -375,12 +375,12 @@
             <div class="px-5 py-4 bg-indigo-950/60 border-b border-indigo-500/30 text-center">
                 <div class="text-4xl">🔒</div>
                 <h2 class="text-lg font-black text-white mt-1">Pagina organizzatore</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Area riservata — inserisci la password per entrare</p>
+                <p class="text-xs text-slate-400 mt-0.5">Area riservata — inserisci il PIN di 4 cifre per entrare</p>
             </div>
             <div class="p-5 flex flex-col gap-3">
-                <div id="page-lock-default-warn" class="hidden text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-500/40 rounded-xl px-3 py-2">⚠ Stai ancora usando la password iniziale <b>1234</b>: chiunque la indovina. Cambiala appena entrato, in Gestione App → Impostazioni.</div>
+                <div id="page-lock-default-warn" class="hidden text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-500/40 rounded-xl px-3 py-2"></div>
                 <div id="page-lock-pass-box" class="flex flex-col gap-3">
-                    <input id="page-lock-pass" type="password" autocomplete="current-password" placeholder="Password organizzatore" onkeydown="if(event.key==='Enter') submitPageLock()" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-400 rounded-xl px-4 py-3 text-base font-mono font-bold text-white outline-none tracking-widest">
+                    <input id="page-lock-pass" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="PIN di 4 cifre" onkeydown="if(event.key==='Enter') submitPageLock()" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-400 rounded-xl px-4 py-3 text-base font-mono font-bold text-white outline-none tracking-widest">
                     <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input id="page-lock-remember" type="checkbox" class="w-4 h-4 accent-indigo-500"> Ricorda questo telefono (solo sul TUO telefono)</label>
                     <button onclick="submitPageLock()" class="bg-indigo-500 hover:bg-indigo-400 text-white font-black text-sm px-4 py-3 rounded-xl">Entra →</button>
                     <button onclick="togglePageLockEmail()" class="text-xs font-bold text-indigo-300 hover:text-white">oppure accedi con email Firebase</button>
@@ -389,10 +389,10 @@
                     <input id="page-lock-email" type="email" autocomplete="username" placeholder="Email organizzatore" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                     <input id="page-lock-email-pass" type="password" autocomplete="current-password" placeholder="Password Firebase" onkeydown="if(event.key==='Enter') submitPageLockEmail()" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                     <button onclick="submitPageLockEmail()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm px-4 py-3 rounded-xl">Accedi con Firebase →</button>
-                    <button onclick="togglePageLockEmail()" class="text-xs font-bold text-indigo-300 hover:text-white">← torna alla password organizzatore</button>
+                    <button onclick="togglePageLockEmail()" class="text-xs font-bold text-indigo-300 hover:text-white">← torna al PIN</button>
                 </div>
-                <div id="page-lock-error" class="hidden text-xs font-bold text-rose-400 bg-rose-950/60 border border-rose-500/40 rounded-xl px-3 py-2">Password errata. Riprova.</div>
-                <p class="text-[11px] text-slate-500 leading-snug text-center">La password è quella di Gestione App. Se l’hai dimenticata, usa l’accesso con email Firebase qui sopra.</p>
+                <div id="page-lock-error" class="hidden text-xs font-bold text-rose-400 bg-rose-950/60 border border-rose-500/40 rounded-xl px-3 py-2">PIN errato. Riprova.</div>
+                <p class="text-[11px] text-slate-500 leading-snug text-center">Il PIN si imposta in Gestione App → Impostazioni. Se non l’hai ancora impostato, il lucchetto usa la password di Gestione App. Se l’hai dimenticato, usa l’accesso con email Firebase qui sopra.</p>
             </div>
         </div>
     </div>
@@ -1677,6 +1677,22 @@
                         </div>
                     </div>
 
+                    <!-- PIN lucchetto pagina: 4 cifre, separato dalla password di Gestione App -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-indigo-300">🔢 PIN Lucchetto Pagina (4 cifre)</h4>
+                        <p id="pin-status" class="text-[11px] text-slate-400 leading-snug"></p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="new-pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="Nuovo PIN: 4 cifre" class="flex-1 bg-slate-900 border border-slate-700 focus:border-indigo-400 rounded-xl px-3.5 py-2.5 text-sm font-mono font-black tracking-[0.4em] text-white outline-none">
+                            <button onclick="updatePageLockPin()" class="bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+                                Imposta PIN
+                            </button>
+                            <button onclick="removePageLockPin()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+                                Rimuovi PIN
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-snug">Il PIN serve solo per aprire il lucchetto della pagina mercato, in piazza lo digiti in un secondo. La password di Gestione App resta separata e resta valida per Gestione App e Sposta Posti.</p>
+                    </div>
+
                     <!-- Azioni Rapide di Giornata -->
                     <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
                         <h4 class="text-xs font-black uppercase tracking-wider text-emerald-400">🟢 Operazioni Rapide Posteggi</h4>
@@ -1981,6 +1997,7 @@
             highlightedStallNum: null,
             showLandmarks: false,
             adminPassword: '1234',
+            pageLockPin: '', // PIN di 4 cifre SOLO per il lucchetto pagina. Se vuoto, il lucchetto usa adminPassword.
             isManagerUnlocked: false,
             pendingUnlockAction: null,
             mapDragMode: false,
@@ -5003,7 +5020,7 @@ var qrcode = function() {
                     this.db.ref().update(upd).catch(e => console.warn('push', e));
                 }
             },
-            async publishAll(perCode, common) {
+            async publishAll(perCode, common, pubIndex) {
                 if (this.mode === 'local') {
                     const m = {};
                     Object.entries(perCode).forEach(([c, d]) => { m[c] = { ...common, ...d }; });
@@ -5018,13 +5035,14 @@ var qrcode = function() {
                 Object.entries(perCode).forEach(([c, d]) => { if (last[c] !== strip(d)) ops['pub/' + c] = { ...JSON.parse(JSON.stringify(d)), at: Date.now() }; });
                 Object.keys(last).forEach(c => { if (c !== '_common' && !perCode[c]) ops['pub/' + c] = null; });
                 if (last._common !== strip(common)) ops['pub/_common'] = { ...JSON.parse(JSON.stringify(common)), at: Date.now() };
+                if (pubIndex && last._index !== strip(pubIndex)) ops['pub/_index'] = { list: JSON.parse(JSON.stringify(pubIndex)), at: Date.now() };
                 const keys = Object.keys(ops);
                 for (let i = 0; i < keys.length; i += 100) {
                     const chunk = {};
                     keys.slice(i, i + 100).forEach(k => { chunk[k] = ops[k]; });
                     await this.db.ref().update(chunk);
                 }
-                const nl = { _common: strip(common) };
+                const nl = { _common: strip(common), _index: pubIndex ? strip(pubIndex) : last._index };
                 Object.entries(perCode).forEach(([c, d]) => { nl[c] = strip(d); });
                 try { localStorage.setItem(LASTPUB_KEY, JSON.stringify(nl)); } catch (e) {}
             },
@@ -5057,12 +5075,53 @@ var qrcode = function() {
             if (m) m.textContent = Store.mode === 'firebase' ? '' : '⚠ Collegamento LOCALE: gli espositori vedono i dati solo sullo stesso dispositivo.';
         }
 
-        /* ===== LUCCHETTO PAGINA MERCATO =====
+        /* ===== LUCCHETTO PAGINA MERCATO + PIN (4 cifre, separato dalla password Gestione App) =====
            Blocca TUTTA la pagina organizzatore. Chi trova l'indirizzo vede solo il lucchetto.
-           Sblocco: password Gestione App (sessione) oppure "Ricorda questo telefono" (solo tuo telefono)
-           oppure login Firebase (anche se la password organizzatore è dimenticata).
+           Sblocco: PIN di 4 cifre (o password Gestione App se PIN assente) per questa scheda,
+           oppure "Ricorda questo telefono" (solo tuo telefono), oppure login Firebase.
            Limite onesto: è una pagina statica, il lucchetto ferma i curiosi, non chi sa leggere il codice.
            I dati veri sono protetti dalle regole Firebase (slots: solo autenticati). */
+        function expectedPageLockCode() {
+            const pin = String(appState.pageLockPin || '');
+            return /^\d{4}$/.test(pin) ? pin : String(appState.adminPassword || '');
+        }
+        function pageLockUsesPin() { return /^\d{4}$/.test(String(appState.pageLockPin || '')); }
+        function refreshPinStatus() {
+            const el = document.getElementById('pin-status');
+            if (!el) return;
+            el.textContent = pageLockUsesPin()
+                ? 'PIN attivo: •••• — il lucchetto si apre con il PIN. La password di Gestione App non serve per il lucchetto.'
+                : 'PIN non impostato — il lucchetto usa la password di Gestione App. Imposta un PIN di 4 cifre per entrare più in fretta in piazza.';
+        }
+        function configurePageLockInput() {
+            const inp = document.getElementById('page-lock-pass');
+            if (!inp) return;
+            if (pageLockUsesPin()) {
+                inp.placeholder = 'PIN di 4 cifre';
+                inp.maxLength = 4;
+                inp.inputMode = 'numeric';
+            } else {
+                inp.placeholder = 'Password organizzatore';
+                inp.removeAttribute('maxLength');
+                inp.inputMode = 'text';
+            }
+        }
+        function updatePageLockPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4}$/.test(val)) { showToast('Il PIN deve essere di 4 cifre (es. 4821)', 'danger'); return; }
+            if (val === '1234') { showToast('Scegli un PIN diverso da 1234', 'danger'); return; }
+            appState.pageLockPin = val;
+            document.getElementById('new-pin-input').value = '';
+            saveState();
+            refreshPinStatus();
+            showToast('🔢 PIN lucchetto impostato: ora il lucchetto si apre con il PIN', 'success');
+        }
+        function removePageLockPin() {
+            appState.pageLockPin = '';
+            saveState();
+            refreshPinStatus();
+            showToast('PIN rimosso: il lucchetto torna a usare la password di Gestione App', 'info');
+        }
         function isPageUnlocked() {
             try {
                 if (sessionStorage.getItem('mercato_page_unlocked') === '1') return true;
@@ -5089,18 +5148,28 @@ var qrcode = function() {
         function checkPageLock() {
             if (isPageUnlocked()) { unlockPage(); return; }
             if (Store.user) { unlockPage(); return; }
-            if (appState.adminPassword === '1234') document.getElementById('page-lock-default-warn').classList.remove('hidden');
+            configurePageLockInput();
+            refreshPinStatus();
+            const warn = document.getElementById('page-lock-default-warn');
+            if (!pageLockUsesPin() && appState.adminPassword === '1234') {
+                warn.innerHTML = '⚠ Stai ancora usando la password iniziale <b>1234</b>: chiunque la indovina. Imposta un PIN di 4 cifre in Gestione App → Impostazioni.';
+                warn.classList.remove('hidden');
+            } else if (!pageLockUsesPin()) {
+                warn.innerHTML = '💡 Non hai ancora impostato il PIN: il lucchetto usa la password di Gestione App. Imposta un PIN di 4 cifre in Gestione App → Impostazioni.';
+                warn.classList.remove('hidden');
+            } else warn.classList.add('hidden');
             document.getElementById('page-lock-overlay').classList.remove('hidden');
             setTimeout(() => document.getElementById('page-lock-pass').focus(), 100);
         }
         function submitPageLock() {
             const entered = document.getElementById('page-lock-pass').value;
-            if (entered && entered === appState.adminPassword) {
+            if (entered && entered === expectedPageLockCode()) {
                 if (document.getElementById('page-lock-remember').checked) {
                     try { localStorage.setItem('mercato_trusted_device', '1'); } catch (e) {}
                 }
                 unlockPage();
-                if (appState.adminPassword === '1234') showToast('🔐 Password iniziale 1234: cambiala in Gestione App → Impostazioni', 'danger');
+                if (!pageLockUsesPin() && appState.adminPassword === '1234') showToast('🔐 Password iniziale 1234: imposta un PIN in Gestione App → Impostazioni', 'danger');
+                else if (!pageLockUsesPin()) showToast('💡 Imposta un PIN di 4 cifre in Gestione App → Impostazioni: in piazza entri più in fretta', 'info');
             } else {
                 document.getElementById('page-lock-error').classList.remove('hidden');
                 document.getElementById('page-lock-pass').value = '';
@@ -5119,7 +5188,7 @@ var qrcode = function() {
         function submitPageLockEmail() {
             const em = document.getElementById('page-lock-email').value.trim();
             const pw = document.getElementById('page-lock-email-pass').value;
-            if (!Store.auth) { document.getElementById('page-lock-error').textContent = 'Firebase non collegato: usa la password organizzatore.'; document.getElementById('page-lock-error').classList.remove('hidden'); return; }
+            if (!Store.auth) { document.getElementById('page-lock-error').textContent = 'Firebase non collegato: usa il PIN o la password organizzatore.'; document.getElementById('page-lock-error').classList.remove('hidden'); return; }
             Store.signIn(em, pw).then(() => {
                 document.getElementById('page-lock-email-pass').value = '';
                 unlockPage();
@@ -5338,10 +5407,26 @@ function schedulePublish() { clearTimeout(pubTimer); pubTimer = setTimeout(publi
                 broadcasts: (appState.broadcasts || []).slice(-3).reverse().map(b => ({ text: b.text || b.message || '', time: b.time || '' })),
                 date: appState.editionDate || '', organizerPhone: appState.organizerPhone || '', rules: appState.vendorRules || ''
             };
+            /* INDICE PUBBLICO per "Trova il tuo banco": solo nome + numero + settore + dove.
+               MAI il codice del link: con il codice chiunque potrebbe aprire la pagina di un altro.
+               Senza codice, dalla ricerca si trova solo DOVE si trova il banco, non si entra nella sua pagina. */
+            const seenIdx = new Set();
+            const pubIndex = [];
+            activeStallsList.forEach(st => {
+                const rec = appState.slotRecords[st.slotKey];
+                if (!rec || !rec.code) return;
+                const name = (st.operator || '').trim();
+                if (!name || name === 'Posto Disponibile') return;
+                const key = (st.isMerged ? getMergedGroupLabel(getMergedGroupStalls(st).members) : st.numberStr) + '|' + name.toLowerCase();
+                if (seenIdx.has(key)) return;
+                seenIdx.add(key);
+                pubIndex.push({ n: name, num: st.isMerged ? getMergedGroupLabel(getMergedGroupStalls(st).members) : st.numberStr, sector: st.sectorTitle || '', where: st.landmarkDesc || '' });
+            });
+            pubIndex.sort((a, b) => a.n.localeCompare(b.n, 'it'));
             if (Store.mode !== 'firebase') { setSyncState('local'); return; }
             if (!Store.user) { setSyncState('error', 'Accedi per sincronizzare'); return; }
             setSyncState('pending');
-            Promise.resolve(Store.publishAll(perCode, common))
+            Promise.resolve(Store.publishAll(perCode, common, pubIndex))
                 .then(() => setSyncState('saved'))
                 .catch(e => { console.warn('publish', e); setSyncState('error', 'Invio non riuscito — premi per riprovare'); });
         }

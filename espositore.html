@@ -41,7 +41,11 @@ a.btn{display:block;text-align:center;padding:20px;border-radius:16px;border:1px
 /* espositore.html — versione SEMPLICE v19-test
    Stessi link (?c=...), stessi codici, stessi segnali Firebase di prima.
    Cambia solo quello che vede l'espositore: 2 bottoni, niente ritardo, niente "ho letto".
-   Segnali usati: arrivato / non_vengo (entrambi già ammessi dalle regole Firebase). */
+   Segnali usati: arrivato / non_vengo (entrambi già ammessi dalle regole Firebase).
+   LOGIN AUTOMATICO: all'apertura la pagina fa login anonimo Firebase da sola,
+   senza password e senza che l'espositore veda niente. Se il login anonimo
+   fallisce (es. non attivato in console), la pagina funziona comunque come prima,
+   perché le regole permettono già l'invio dei segnali senza login. */
 const PUB_KEY = 'mercato_pub_v1', SIG_KEY = 'mercato_sig_v1', CODE_KEY = 'mercato_vendor_code', LAST_KEY = 'mercato_vendor_last';
 const SENT_KEY = 'mercato_vendor_sent';
 function loadScripts(urls){
@@ -57,9 +61,20 @@ const Store = {
     if(!cfg||!cfg.projectId||!cfg.databaseURL) return;
     try{
       const base='https://www.gstatic.com/firebasejs/10.12.2/';
-      await loadScripts([base+'firebase-app-compat.js', base+'firebase-database-compat.js']);
+      await loadScripts([base+'firebase-app-compat.js', base+'firebase-auth-compat.js', base+'firebase-database-compat.js']);
       firebase.initializeApp(cfg);
       this.db=firebase.database(); this.mode='firebase';
+      /* LOGIN AUTOMATICO INVISIBILE: nessun nome, nessuna password, nessun bottone.
+         L'espositore non deve fare niente: il link stesso è già la sua identità.
+         Se l'anonimo non è attivo in console o va in errore, si va avanti comunque:
+         le regole attuali permettono già l'invio dei segnali anche senza login. */
+      try {
+        if (firebase.auth) {
+          const authWait = new Promise((res) => setTimeout(res, 4000));
+          const login = firebase.auth().signInAnonymously().catch(() => null);
+          await Promise.race([login, authWait]);
+        }
+      } catch (err) { console.warn('Login anonimo non riuscito, continuo senza:', err); }
     }catch(e){ console.warn('Firebase non disponibile',e); this.mode='local'; }
   },
   async readPub(code){
